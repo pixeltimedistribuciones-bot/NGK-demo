@@ -1,0 +1,2268 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NGK · Online GP in English, anywhere in Spain — Demo</title>
+<meta name="description" content="Fictional demo: website and practice-management dashboard for an English-speaking online GP clinic in Spain (video and message consultations).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('ngk-theme');
+      if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+<style>
+:root{
+  --bg:#FAF8F5; --surface:#FFFFFF; --surface-2:#F4F1EB; --surface-3:#EDE8DF;
+  --line:#E8E3DA; --line-strong:#D9D2C5;
+  --text:#25231F; --muted:#6C665D; --faint:#968F85;
+  --accent:#4C7A61; --accent-strong:#3A6550; --accent-soft:#E6EEE7; --accent-ink:#FFFFFF;
+  --sand:#8F5F1C; --sand-soft:#F6ECDA;
+  --sky:#2D6890; --sky-soft:#E3EDF5;
+  --rose:#A1463D; --rose-soft:#F7E5E1;
+  --shadow-sm:0 1px 2px rgba(45,38,28,.05);
+  --shadow:0 1px 2px rgba(45,38,28,.04), 0 12px 32px -18px rgba(45,38,28,.22);
+  --shadow-lg:0 30px 80px -30px rgba(45,38,28,.35);
+  --r-xl:28px; --r-lg:20px; --r-md:14px; --r-sm:10px;
+  --serif:'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --sans:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --bg:#171917; --surface:#202320; --surface-2:#272B27; --surface-3:#2E332E;
+  --line:#333833; --line-strong:#434943;
+  --text:#ECE7DF; --muted:#ADA79D; --faint:#837E75;
+  --accent:#96BFA4; --accent-strong:#B3D5BE; --accent-soft:#283A2F; --accent-ink:#11201A;
+  --sand:#E3BA7B; --sand-soft:#382F21;
+  --sky:#91BCDC; --sky-soft:#1E2E3A;
+  --rose:#E8A096; --rose-soft:#3B2522;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.3);
+  --shadow:0 1px 2px rgba(0,0,0,.25), 0 14px 36px -20px rgba(0,0,0,.6);
+  --shadow-lg:0 30px 80px -30px rgba(0,0,0,.75);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;transition:background-color .35s ease,color .35s ease}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;margin:0;line-height:1.15}
+p{margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:16px;top:-60px;z-index:100;background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;text-decoration:none}
+.skip:focus{top:16px}
+mark{background:color-mix(in srgb,var(--sand) 28%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- Demo notice ---------- */
+.demo-bar{background:var(--surface-2);border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.demo-bar-in{display:flex;align-items:center;gap:10px;min-height:36px;padding:6px 0;flex-wrap:wrap}
+.demo-bar .dot{color:var(--sand)}
+.demo-bar b{color:var(--text);font-weight:600}
+.demo-bar a{margin-left:auto;color:var(--accent-strong);font-weight:600;text-decoration:none;white-space:nowrap}
+[data-theme="dark"] .demo-bar a{color:var(--accent)}
+.demo-bar a:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- Buttons & controls ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--text);font-weight:500;font-size:14px;transition:background .2s,border-color .2s,transform .15s,box-shadow .2s;white-space:nowrap;text-decoration:none}
+.btn:hover{background:var(--surface-2)}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{background:var(--accent-strong);border-color:var(--accent-strong)}
+.btn-ghost{background:transparent;border-color:transparent}
+.btn-ghost:hover{background:var(--surface-2)}
+.btn-lg{height:48px;padding:0 22px;font-size:15px}
+.btn-sm{height:32px;padding:0 12px;font-size:13px}
+.icon-btn{width:40px;padding:0}
+.btn-sm.icon-btn{width:32px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.field{display:grid;gap:6px;align-content:start}
+.field label,.label{font-size:12.5px;font-weight:500;color:var(--muted)}
+.input,.select,.textarea{width:100%;height:42px;padding:0 14px;border-radius:var(--r-sm);border:1px solid var(--line-strong);background:var(--surface);transition:border-color .2s,box-shadow .2s}
+.textarea{height:auto;min-height:96px;padding:12px 14px;resize:vertical;line-height:1.5}
+.select{appearance:none;padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23968F85' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.input:focus,.select:focus,.textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+.input[disabled],.select[disabled]{opacity:.55}
+.seg{display:inline-flex;padding:3px;gap:2px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line)}
+.seg button{border:0;background:transparent;height:32px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:500;color:var(--muted);transition:background .2s,color .2s;display:inline-flex;align-items:center;gap:6px}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm)}
+.seg button[disabled]{opacity:.45;cursor:not-allowed}
+.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:500;background:var(--surface-2);color:var(--muted);border:1px solid var(--line);white-space:nowrap}
+.chip svg.i{width:14px;height:14px}
+.chip-accent{background:var(--accent-soft);color:var(--accent-strong);border-color:transparent}
+[data-theme="dark"] .chip-accent{color:var(--accent)}
+.chip-sky{background:var(--sky-soft);color:var(--sky);border-color:transparent}
+.chip-sand{background:var(--sand-soft);color:var(--sand);border-color:transparent}
+.chip-rose{background:var(--rose-soft);color:var(--rose);border-color:transparent}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none;display:inline-block}
+.pulse{position:relative}
+.pulse::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid currentColor;opacity:0;animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.4);opacity:.6}100%{transform:scale(1.4);opacity:0}}
+
+/* ---------- Landing ---------- */
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(1.2) blur(12px);-webkit-backdrop-filter:saturate(1.2) blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+.topbar.scrolled{border-bottom-color:var(--line)}
+.topbar-in{display:flex;align-items:center;gap:20px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-mark{width:38px;height:38px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent-strong)}
+[data-theme="dark"] .brand-mark{color:var(--accent)}
+.brand-mark svg{width:22px;height:22px}
+.brand-name{font-family:var(--serif);font-size:21px;line-height:1}
+.brand-sub{display:block;font-family:var(--sans);font-size:11.5px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;margin-top:3px}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{padding:8px 12px;border-radius:999px;text-decoration:none;font-size:14px;color:var(--muted)}
+.nav a:hover{color:var(--text);background:var(--surface-2)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start;padding:56px 0 72px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-strong);font-weight:600}
+[data-theme="dark"] .eyebrow{color:var(--accent)}
+.hero h1{font-size:clamp(40px,5.2vw,68px);font-weight:300;margin:18px 0 22px;letter-spacing:-.025em;line-height:1.04}
+.hero h1 em{font-style:italic;color:var(--accent-strong)}
+[data-theme="dark"] .hero h1 em{color:var(--accent)}
+.lead{font-size:18px;color:var(--muted);max-width:34em;line-height:1.6}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 40px}
+.doctor{display:flex;align-items:center;gap:16px;padding:16px 20px 16px 16px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);max-width:460px}
+.avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:14px;flex:none;background:var(--accent-soft);color:var(--accent-strong)}
+[data-theme="dark"] .avatar{color:var(--accent)}
+.avatar.lg{width:56px;height:56px;font-size:17px;font-family:var(--serif);font-weight:500}
+.avatar.t1{background:var(--sky-soft);color:var(--sky)}
+.avatar.t2{background:var(--sand-soft);color:var(--sand)}
+.avatar.t3{background:var(--rose-soft);color:var(--rose)}
+.doctor b{font-weight:600;display:block}
+.doctor small{color:var(--muted);font-size:13px}
+.quote{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--muted);margin-top:4px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow)}
+.booking{padding:26px;border-radius:var(--r-xl);position:relative}
+.booking-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:22px}
+.booking-head h2{font-size:26px}
+.booking-head p{color:var(--muted);font-size:14px;margin-top:4px}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--accent-strong);background:var(--accent-soft);padding:5px 10px;border-radius:999px;font-weight:500;white-space:nowrap}
+[data-theme="dark"] .live{color:var(--accent)}
+.bk-step{margin-bottom:20px}
+.bk-step .label{display:flex;justify-content:space-between;margin-bottom:8px}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.type{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:var(--r-md);padding:12px;transition:border-color .2s,background .2s}
+.type:hover{border-color:var(--line-strong)}
+.type[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.type b{display:block;font-size:13.5px;font-weight:600}
+.type span{font-size:12px;color:var(--muted)}
+.days{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.day{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-md);padding:9px 4px;text-align:center;transition:all .2s}
+.day:hover{border-color:var(--line-strong)}
+.day small{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.day b{display:block;font-family:var(--serif);font-size:22px;font-weight:400;line-height:1.25}
+.day i{display:block;font-style:normal;font-size:11px;color:var(--accent-strong)}
+[data-theme="dark"] .day i{color:var(--accent)}
+.day[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:var(--bg)}
+.day[aria-pressed="true"] small,.day[aria-pressed="true"] i{color:inherit;opacity:.75}
+.day.full i{color:var(--faint)}
+.slot-group{display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:start;margin-top:8px}
+.slot-group .label{padding-top:7px}
+.slots{display:flex;flex-wrap:wrap;gap:6px}
+.slot{height:34px;min-width:62px;padding:0 10px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);font-size:13px;font-variant-numeric:tabular-nums;transition:all .2s}
+.slot:hover:not([disabled]){border-color:var(--accent);color:var(--accent-strong)}
+.slot[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.slot[disabled]{background:transparent;border-style:dashed;border-color:var(--line);color:var(--faint);text-decoration:line-through;cursor:not-allowed}
+.slot.just-taken{animation:taken 1.6s ease}
+@keyframes taken{0%,30%{background:var(--sand-soft);border-color:var(--sand);color:var(--sand);text-decoration:none}100%{}}
+.live-msg{min-height:20px;font-size:12.5px;color:var(--muted);margin-top:12px;display:flex;align-items:center;gap:6px}
+.bk-form{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end;padding-top:18px;border-top:1px solid var(--line);margin-top:6px}
+.bk-summary{font-size:13px;color:var(--muted);grid-column:1/-1}
+.bk-summary b{color:var(--text);font-weight:600}
+.confirm{text-align:center;padding:24px 8px 8px}
+.confirm .ok{width:64px;height:64px;border-radius:50%;background:var(--accent-soft);color:var(--accent-strong);display:grid;place-items:center;margin:0 auto 18px;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+[data-theme="dark"] .confirm .ok{color:var(--accent)}
+.confirm .ok svg{width:30px;height:30px;stroke-width:2}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.confirm h3{font-size:28px;margin-bottom:8px}
+.confirm dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;text-align:left;max-width:340px;margin:22px auto;padding:16px 18px;border-radius:var(--r-md);background:var(--surface-2);font-size:14px}
+.confirm dt{color:var(--muted)}
+.confirm dd{margin:0;font-weight:500}
+.confirm .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:12px 0 72px}
+.pillar{padding:28px;border-top:1px solid var(--line-strong)}
+.pillar .num{font-family:var(--serif);font-style:italic;color:var(--accent-strong);font-size:15px}
+[data-theme="dark"] .pillar .num{color:var(--accent)}
+.pillar h3{font-size:26px;margin:10px 0 10px}
+.pillar p{color:var(--muted)}
+.info-strip{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:20px;padding:32px;border-radius:var(--r-xl);background:var(--surface-2);border:1px solid var(--line);margin-bottom:56px}
+.info-strip h3{font-size:22px;margin-bottom:6px}
+.info-strip p{color:var(--muted);font-size:14px}
+.info-strip .k{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);margin-bottom:6px}
+.foot{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--faint);font-size:13px;display:flex;justify-content:space-between;gap:16px 32px;flex-wrap:wrap}
+.foot span:first-child{max-width:62ch}
+.foot a{color:var(--muted);text-underline-offset:3px}
+.foot a:hover{color:var(--text)}
+
+/* ---------- App ---------- */
+.app-top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.app-top-in{display:flex;align-items:center;gap:14px;height:68px}
+.search{position:relative;flex:1;max-width:520px;margin-left:12px}
+.search .input{padding-left:42px;padding-right:44px;border-radius:999px;background:var(--surface)}
+.search > svg.i{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--faint);pointer-events:none}
+.kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--faint);border:1px solid var(--line-strong);border-radius:6px;padding:1px 7px;pointer-events:none}
+.results{position:absolute;top:calc(100% + 8px);left:0;right:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);padding:8px;max-height:min(70vh,520px);overflow:auto;z-index:40;animation:drop .18s ease}
+@keyframes drop{from{opacity:0;transform:translateY(-6px)}}
+.results h4{margin:10px 10px 6px;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);font-weight:600}
+.res{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:transparent;padding:9px 10px;border-radius:var(--r-sm)}
+.res:hover,.res:focus-visible{background:var(--surface-2);outline-offset:-2px}
+.res .avatar{width:32px;height:32px;font-size:12px}
+.res small{display:block;color:var(--muted);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:380px}
+.res .t{font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--muted);width:46px;flex:none}
+.res-empty{padding:18px;color:var(--muted);text-align:center;font-size:14px}
+.top-actions{display:flex;gap:8px;align-items:center;margin-left:auto}
+.toolbar{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:28px 0 20px}
+.toolbar h1{font-size:clamp(28px,3.2vw,38px);font-weight:300}
+.toolbar h1 em{font-style:italic}
+.toolbar .sub{color:var(--muted);margin-top:6px}
+.filters{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.filters .select{height:40px;border-radius:999px;width:auto;min-width:200px;background-color:var(--surface)}
+
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.kpi{padding:18px 20px;display:flex;flex-direction:column;gap:4px;box-shadow:var(--shadow-sm)}
+.kpi-top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:13px;font-weight:500}
+.kpi-ico{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none}
+.kpi-ico.a{background:var(--accent-soft);color:var(--accent-strong)}
+[data-theme="dark"] .kpi-ico.a{color:var(--accent)}
+.kpi-ico.s{background:var(--sky-soft);color:var(--sky)}
+.kpi-ico.d{background:var(--sand-soft);color:var(--sand)}
+.kpi-ico.r{background:var(--rose-soft);color:var(--rose)}
+.kpi-ico.n{background:var(--surface-2);color:var(--text);border:1px solid var(--line)}
+.kpi-val{font-family:var(--serif);font-size:40px;font-weight:300;line-height:1.1;margin-top:8px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi-val small{font-family:var(--sans);font-size:15px;color:var(--muted);margin-left:4px}
+.kpi-sub{font-size:12.5px;color:var(--muted)}
+.bar{height:5px;border-radius:999px;background:var(--surface-3);overflow:hidden;margin-top:8px;display:flex}
+.bar > span{display:block;height:100%;background:var(--accent);transition:width .5s ease}
+.bar > span.sky{background:var(--sky)}
+.bump{animation:bump .5s ease}
+@keyframes bump{40%{transform:scale(1.08);color:var(--accent)}}
+
+.grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(320px,1fr);gap:20px;align-items:start;padding-bottom:40px}
+.col{display:grid;gap:20px}
+.panel{overflow:hidden}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 22px 14px;flex-wrap:wrap}
+.panel-head h2{font-size:23px}
+.panel-head p{font-size:13px;color:var(--muted);margin-top:2px}
+.progress{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.progress .bar{width:120px;margin:0}
+#agendaWrap{overflow-x:auto}
+
+table.agenda{width:100%;border-collapse:collapse}
+.agenda th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);font-weight:600;padding:10px 10px;border-bottom:1px solid var(--line);background:var(--surface-2);white-space:nowrap}
+.agenda th:first-child,.agenda td:first-child{padding-left:22px}
+.agenda th:last-child,.agenda td:last-child{padding-right:22px}
+.agenda td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:14px}
+.agenda tr:last-child td{border-bottom:0}
+.agenda tbody tr{transition:background .2s}
+.agenda tbody tr:hover{background:color-mix(in srgb,var(--surface-2) 60%,transparent)}
+.agenda tr.is-consulta{background:color-mix(in srgb,var(--accent-soft) 55%,transparent)}
+.agenda tr.is-atendido td.dim{opacity:.55}
+.agenda tr.flash{animation:flash 2.4s ease}
+@keyframes flash{0%,40%{background:var(--sand-soft)}}
+.t-time{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.t-time small{display:block;font-weight:400;color:var(--faint);font-size:12px}
+.pt{display:flex;align-items:center;gap:10px;border:0;background:transparent;padding:4px;margin:-4px;border-radius:10px;text-align:left}
+.pt:hover b{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-strong)}
+.pt .avatar{width:34px;height:34px;font-size:12px}
+.pt b{font-weight:600;display:block;line-height:1.3}
+.pt small{color:var(--muted);font-size:12px}
+.reason{color:var(--muted);max-width:240px;font-size:13.5px}
+.reason small{display:block;font-size:11.5px;color:var(--faint);margin-top:2px}
+.web-tag{font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--sky);background:var(--sky-soft);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+.st-cell{display:flex;align-items:center;gap:6px}
+.status{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px 0 10px;border-radius:999px;border:1px solid transparent;font-size:12.5px;font-weight:600;white-space:nowrap;transition:background .2s,color .2s,transform .15s}
+.status:hover{transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+.status svg.i{width:13px;height:13px;opacity:.6}
+.st-pendiente{background:var(--sand-soft);color:var(--sand)}
+.st-sala{background:var(--sky-soft);color:var(--sky)}
+.st-consulta{background:var(--accent);color:var(--accent-ink)}
+.st-atendido{background:var(--surface-2);color:var(--muted);border-color:var(--line)}
+.open-c{width:30px;height:30px;border-radius:50%;border:1px solid var(--accent);background:var(--surface);color:var(--accent-strong);display:grid;place-items:center}
+[data-theme="dark"] .open-c{color:var(--accent)}
+.open-c:hover{background:var(--accent-soft)}
+.open-c svg.i{width:15px;height:15px}
+.pay{display:inline-flex;align-items:center;gap:6px;border:1px solid transparent;background:transparent;border-radius:999px;height:28px;padding:0 9px;font-size:12px;color:var(--muted);white-space:nowrap;transition:background .2s,border-color .2s}
+.pay b{font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
+.pay:hover{border-color:var(--line-strong);background:var(--surface)}
+.pay.pendiente .dot{background:transparent;border:1.5px solid var(--sand)}
+.pay.tarjeta .dot,.pay.bizum .dot{color:var(--accent)}
+.pay.aseguradora .dot{color:var(--sky)}
+.empty{padding:40px 22px;text-align:center;color:var(--muted)}
+.empty h3{font-size:20px;color:var(--text);margin-bottom:6px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;padding:12px 22px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+
+.menu{position:fixed;z-index:200;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow-lg);padding:6px;min-width:240px;animation:drop .15s ease}
+.menu-h{font-size:12px;color:var(--muted);padding:8px 10px 6px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.menu button{display:flex;width:100%;gap:10px;align-items:center;border:0;background:transparent;padding:9px 10px;border-radius:8px;font-size:13.5px;text-align:left}
+.menu button:hover,.menu button:focus-visible{background:var(--surface-2);outline-offset:-2px}
+.menu button[aria-checked="true"]{font-weight:600}
+.menu button[aria-checked="true"]::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);margin-left:auto}
+
+.next{padding:20px 22px;display:grid;gap:14px;background:linear-gradient(160deg,var(--accent-soft),var(--surface) 70%)}
+.next .label{text-transform:uppercase;letter-spacing:.07em;font-size:11px}
+.next-p{display:flex;gap:14px;align-items:center}
+.next-p h3{font-size:24px}
+.next-p p{color:var(--muted);font-size:13.5px}
+.next .row{display:flex;gap:8px;flex-wrap:wrap}
+.in-c{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line)}
+.in-c b{display:block;font-size:14px}
+.in-c small{color:var(--muted);font-size:12.5px}
+
+.tabs{display:flex;gap:2px;padding:0 22px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{border:0;background:transparent;padding:10px 12px;font-size:13px;font-weight:500;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--text);border-bottom-color:var(--accent)}
+.tab .n{font-size:11px;background:var(--surface-2);border-radius:999px;padding:1px 7px;margin-left:4px}
+.tasks{list-style:none;margin:0;padding:6px 10px 10px}
+.task{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:12px;border-radius:var(--r-md);transition:background .2s}
+.task:hover{background:var(--surface-2)}
+.task.done .task-t{text-decoration:line-through;color:var(--faint)}
+.t-ico{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:var(--sky-soft);color:var(--sky);margin-top:1px}
+.t-ico svg.i{width:14px;height:14px}
+.t-ico.bio{background:var(--rose-soft);color:var(--rose)}
+.check{appearance:none;width:22px;height:22px;border-radius:7px;border:1.5px solid var(--line-strong);background:var(--surface);margin:1px 0 0;display:grid;place-items:center;cursor:pointer;transition:all .2s;flex:none}
+.check::after{content:"";width:10px;height:6px;border-left:2px solid var(--accent-ink);border-bottom:2px solid var(--accent-ink);transform:rotate(-45deg) translate(1px,-1px) scale(0);transition:transform .2s cubic-bezier(.2,1.4,.4,1)}
+.check:checked{background:var(--accent);border-color:var(--accent)}
+.check:checked::after{transform:rotate(-45deg) translate(1px,-1px) scale(1)}
+.task-t{font-size:14px;font-weight:500;line-height:1.4;display:block}
+.task-m{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px;font-size:12px;color:var(--muted)}
+.task-m .chip{height:22px;font-size:11px;padding:0 8px}
+.tstate{display:inline-flex;align-items:center;gap:8px;margin-top:8px;height:28px;padding:0 11px 0 9px;border-radius:999px;border:1px solid transparent;font-size:12px;font-weight:600;transition:transform .15s,box-shadow .2s}
+.tstate:not([disabled]):hover{transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+.tstate[disabled]{cursor:default}
+.tstate svg.i{width:12px;height:12px;opacity:.6}
+.ts-solicitada{background:var(--sand-soft);color:var(--sand)}
+.ts-recibida{background:var(--sky-soft);color:var(--sky)}
+.ts-comunicada{background:var(--accent-soft);color:var(--accent-strong)}
+[data-theme="dark"] .ts-comunicada{color:var(--accent)}
+.steps{display:inline-flex;gap:3px}
+.steps i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.25}
+.steps i.on{opacity:1}
+.link{border:0;background:transparent;padding:0;color:var(--muted);text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px;font-size:12px}
+.link:hover{color:var(--text)}
+.prio-alta{color:var(--rose);font-weight:600}
+.add-task{padding:14px 22px 18px;border-top:1px solid var(--line);display:grid;gap:10px;background:var(--surface-2)}
+.add-task .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.add-task .select,.add-task .input{height:38px;font-size:13.5px}
+
+.notes{list-style:none;margin:0;padding:4px 22px 16px}
+.note{padding:14px 0;border-bottom:1px solid var(--line)}
+.note:last-child{border-bottom:0}
+.note-h{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.note-h .link{font-size:12.5px;color:var(--text);font-weight:600;text-decoration:none}
+.note p{font-size:14px;line-height:1.5}
+.note.fresh{animation:flash 2.4s ease;border-radius:8px}
+
+/* ---------- Dialogs ---------- */
+dialog{border:0;padding:0;background:transparent;color:var(--text);max-width:100vw;max-height:100vh}
+dialog::backdrop{background:rgba(22,20,16,.38);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.modal{width:min(560px,100vw - 32px);margin:auto}
+.modal-in{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);box-shadow:var(--shadow-lg);animation:rise .28s cubic-bezier(.2,.9,.3,1)}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:24px 26px 6px}
+.modal-head h2{font-size:28px}
+.modal-head p{color:var(--muted);font-size:14px;margin-top:4px}
+.modal-body{padding:16px 26px 8px;display:grid;gap:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.modal-foot{display:flex;justify-content:flex-end;gap:10px;padding:16px 26px 24px}
+.hint{font-size:12.5px;color:var(--muted)}
+.err{font-size:12.5px;color:var(--rose);min-height:0}
+.err:empty{display:none}
+.checkline{display:flex;align-items:center;gap:10px;font-size:14px}
+
+/* Active consultation */
+.consult{width:min(1140px,100vw - 32px);margin:auto}
+.consult .modal-in{display:flex;flex-direction:column;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:hidden}
+.c-head{display:flex;gap:16px;align-items:center;padding:20px 26px;border-bottom:1px solid var(--line)}
+.c-head h2{font-size:30px}
+.c-head .label{text-transform:uppercase;letter-spacing:.07em;font-size:11px}
+.c-head .hint b{color:var(--text);font-weight:600}
+.timer-box{text-align:right;padding:0 8px}
+.timer-box .label{display:flex;align-items:center;gap:6px;justify-content:flex-end;color:var(--accent-strong)}
+[data-theme="dark"] .timer-box .label{color:var(--accent)}
+.timer{font-family:var(--serif);font-size:30px;font-weight:300;font-variant-numeric:tabular-nums;line-height:1.1}
+.alerts{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;padding:14px 26px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.alert{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:var(--r-md);font-size:13.5px;border:1px solid transparent}
+.alert b{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.al-rose{background:var(--rose-soft);color:var(--rose);border-color:color-mix(in srgb,var(--rose) 25%,transparent)}
+.al-rose span{color:var(--text)}
+.al-ok{background:var(--surface);border-color:var(--line);color:var(--muted)}
+.al-sand{background:var(--sand-soft);color:var(--sand)}
+.al-sand span{color:var(--text)}
+.call{display:flex;align-items:center;gap:14px;padding:12px 26px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.call-tile{width:112px;height:64px;border-radius:12px;background:linear-gradient(135deg,#3c4d43,#1d2420);display:grid;place-items:center;color:#d3e4d8;font-family:var(--serif);font-size:22px;position:relative;flex:none;overflow:hidden}
+.call-tile.self{width:64px;height:44px;font-size:13px;align-self:flex-end;background:linear-gradient(135deg,#55463a,#2a221d)}
+.call-tile .tag{position:absolute;left:5px;bottom:5px;font:600 9.5px/1 var(--sans);background:rgba(0,0,0,.5);padding:3px 5px;border-radius:5px;color:#fff}
+.call-tile.off::after{content:"Camera off";position:absolute;inset:0;display:grid;place-items:center;background:#1a1d1b;font:500 10px var(--sans);color:#aaa}
+.call-info{flex:1;min-width:200px;font-size:13px;color:var(--muted)}
+.call-info b{color:var(--text);font-weight:600}
+.call-ctrl{display:flex;gap:6px}
+.call-ctrl .btn[aria-pressed="true"]{background:var(--rose-soft);color:var(--rose);border-color:transparent}
+.photos{display:flex;gap:8px;flex-wrap:wrap}
+.ph-th{width:96px;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:11px;color:var(--muted);background:var(--surface);padding:0;text-align:left}
+.ph-th i{display:block;height:62px;background:radial-gradient(circle at var(--x,55%) var(--y,45%),#5e3f31 0 6px,#8a6250 7px,transparent 10px),radial-gradient(circle at 40% 40%,#ecd0b8,#cf9f80)}
+.ph-th span{display:block;padding:4px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-body{display:grid;grid-template-columns:1.05fr 1fr;overflow:auto;flex:1;min-height:0}
+.c-col{padding:20px 26px;display:grid;gap:14px;align-content:start}
+.c-col.alt{border-left:1px solid var(--line);background:color-mix(in srgb,var(--surface-2) 45%,var(--surface))}
+.c-h{font-family:var(--serif);font-size:20px;display:flex;align-items:center;gap:8px}
+.c-h svg.i{color:var(--accent)}
+.quick{display:flex;gap:6px;flex-wrap:wrap}
+.quick button{height:28px;padding:0 10px;border-radius:999px;border:1px dashed var(--line-strong);background:transparent;font-size:12px;color:var(--muted)}
+.quick button:hover{border-style:solid;color:var(--text)}
+.c-det{border:1px solid var(--line);border-radius:var(--r-md);padding:4px 14px}
+.c-det summary{cursor:pointer;padding:10px 0;font-size:13.5px;font-weight:500;list-style:none;display:flex;align-items:center;gap:8px}
+.c-det summary::-webkit-details-marker{display:none}
+.c-det summary::before{content:"+";width:18px;height:18px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;font-size:13px;color:var(--muted)}
+.c-det[open] summary::before{content:"–"}
+.c-det .inner{display:grid;gap:10px;padding:4px 0 14px}
+.last-m{font-size:12.5px;color:var(--muted);display:grid;gap:4px}
+.last-m b{color:var(--text);font-weight:600}
+.rx-row{display:grid;grid-template-columns:1.5fr 1.3fr .8fr auto;gap:8px;align-items:center}
+.rx-row .input{height:38px;font-size:13.5px}
+.rx-head{display:grid;grid-template-columns:1.5fr 1.3fr .8fr 32px;gap:8px;font-size:11.5px;color:var(--faint);text-transform:uppercase;letter-spacing:.05em}
+#rxRows{display:grid;gap:8px}
+.c-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 26px;border-top:1px solid var(--line);flex-wrap:wrap}
+.c-foot .dur{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.c-foot .dur .input{width:84px;height:38px}
+.c-foot .acts{display:flex;gap:8px;flex-wrap:wrap}
+.c-err{padding:0 26px}
+
+/* Document / report */
+.docm{width:min(860px,100vw - 32px);margin:auto}
+.docm .modal-in{display:flex;flex-direction:column;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:hidden}
+.doc-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px 14px 24px;border-bottom:1px solid var(--line)}
+.doc-bar h2{font-size:20px}
+.doc-scroll{overflow:auto;padding:28px;background:var(--surface-3)}
+.paper{position:relative;background:#FFFFFF;color:#25231F;border-radius:4px;padding:54px 58px 40px;font:13.5px/1.6 'Inter',system-ui,sans-serif;box-shadow:0 1px 2px rgba(0,0,0,.06),0 20px 50px -24px rgba(0,0,0,.35);max-width:720px;margin:0 auto}
+.paper .draft{position:absolute;top:18px;right:22px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#8F5F1C;background:#F6ECDA;padding:3px 9px;border-radius:999px;font-weight:600}
+.ph{display:flex;justify-content:space-between;gap:24px;padding-bottom:18px;border-bottom:1.5px solid #4C7A61}
+.pbrand{font-family:'Fraunces',Georgia,serif;font-size:28px;line-height:1;color:#3A6550}
+.pbrand span{font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#6C665D;display:block;margin-top:6px}
+.ph p,.pdoc{font-size:11.5px;color:#6C665D;line-height:1.5}
+.ph > div > p{margin-top:10px}
+.pdoc{text-align:right}
+.pdoc b{color:#25231F;font-size:13px}
+.paper h1{font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:24px;margin:24px 0 14px;color:#25231F}
+.pmeta{display:grid;grid-template-columns:2fr 1fr 1.3fr 1.6fr 1.6fr;gap:10px;margin:0 0 18px;padding:12px 14px;background:#F6F3EE;border-radius:6px}
+.pmeta dt{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:#968F85}
+.pmeta dd{margin:2px 0 0;font-weight:600;font-size:12.5px}
+.palert{background:#F7E5E1;color:#A1463D;border-radius:6px;padding:8px 12px;font-size:12.5px;margin-bottom:16px}
+.paper section{margin-bottom:16px}
+.paper h2{font-family:'Inter',sans-serif;font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;color:#4C7A61;font-weight:600;margin:0 0 6px}
+.paper table{width:100%;border-collapse:collapse;font-size:12.5px}
+.paper th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#968F85;font-weight:600;border-bottom:1px solid #D9D2C5;padding:6px 8px 6px 0}
+.paper td{border-bottom:1px solid #EDE8DF;padding:8px 8px 8px 0;vertical-align:top}
+.paper td:first-child{font-weight:600}
+.paper .prev{padding:10px 14px;border:1px dashed #B9CDBF;border-radius:6px;background:#F3F7F4}
+.pf{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:34px;padding-top:14px;border-top:1px solid #EDE8DF}
+.pf p{font-size:10.5px;color:#968F85;max-width:46ch}
+.sign{font-size:11.5px;color:#6C665D;text-align:center;min-width:180px}
+.sign span{display:block;height:44px;border-bottom:1px solid #25231F;margin-bottom:6px;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:20px;color:#3A6550;line-height:44px}
+#printArea{display:none}
+
+/* Drawer / patient record */
+.drawer{margin:0 0 0 auto;height:100vh;height:100dvh;max-height:none;width:min(540px,100vw)}
+.drawer-in{height:100%;background:var(--surface);border-left:1px solid var(--line);box-shadow:var(--shadow-lg);display:flex;flex-direction:column;animation:slide .32s cubic-bezier(.2,.9,.3,1);border-radius:var(--r-xl) 0 0 var(--r-xl)}
+@keyframes slide{from{transform:translateX(40px);opacity:0}}
+.drawer-head{padding:22px 24px 0;display:grid;gap:14px}
+.drawer-head .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.drawer-head h2{font-size:28px}
+.drawer-head .meta{color:var(--muted);font-size:13px;margin-top:2px}
+.drawer-head .chips{display:flex;gap:6px;flex-wrap:wrap}
+.drawer-head .acts{display:flex;gap:8px;flex-wrap:wrap}
+.drawer .tabs{padding:0;margin-top:4px}
+.drawer-body{overflow:auto;padding:4px 24px 32px;flex:1}
+.d-sec{padding:18px 0;border-bottom:1px solid var(--line)}
+.d-sec:last-child{border-bottom:0}
+.d-sec h3{font-family:var(--sans);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.d-sec h3 .btn{text-transform:none;letter-spacing:0}
+.d-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.d-item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 14px;border-radius:var(--r-md);background:var(--surface-2);font-size:14px}
+.d-item small{display:block;color:var(--muted);font-size:12.5px}
+.d-item .tstate{margin-top:0}
+.allergy{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:var(--r-md);background:var(--rose-soft);color:var(--rose);border:1px solid color-mix(in srgb,var(--rose) 22%,transparent)}
+.allergy b{display:block;font-size:14px}
+.allergy.none{background:var(--surface-2);color:var(--muted);border-color:var(--line)}
+.meds{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.meds li{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:var(--r-sm);border:1px solid var(--line);font-size:13.5px}
+.meds li svg.i{color:var(--sand);width:16px;height:16px}
+.timeline{list-style:none;margin:0;padding:0 0 0 18px;border-left:1px solid var(--line-strong);display:grid;gap:18px}
+.timeline li{position:relative}
+.timeline li::before{content:"";position:absolute;left:-23px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--surface);border:2px solid var(--accent)}
+.timeline .when{font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.timeline p{font-size:14px;white-space:pre-line}
+.d-form{display:grid;gap:8px;margin-bottom:18px;padding:14px;border-radius:var(--r-md);background:var(--surface-2)}
+.d-form .textarea{min-height:72px}
+.d-form .row{display:flex;gap:8px;justify-content:flex-end}
+.cmp{margin-bottom:16px;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+.cmp h4{margin:0;padding:10px 14px;font-size:13.5px;font-weight:600;background:var(--surface-2);display:flex;justify-content:space-between;gap:10px}
+.cmp h4 span{font-weight:500;color:var(--muted);font-size:12.5px}
+.cmp table{width:100%;border-collapse:collapse;font-size:13px}
+.cmp th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);font-weight:600;padding:8px 14px 6px}
+.cmp td{padding:8px 14px;border-top:1px solid var(--line);vertical-align:top}
+.cmp .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.delta-up{color:var(--sand);font-weight:600}
+.delta-down{color:var(--accent-strong);font-weight:600}
+[data-theme="dark"] .delta-down{color:var(--accent)}
+.spark{display:block;margin:0 14px 10px;height:34px;width:calc(100% - 28px)}
+.spark polyline{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.spark circle{fill:var(--surface);stroke:var(--accent);stroke-width:1.6}
+.docs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.docs li{display:flex;gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:var(--r-md)}
+.docs .dic{width:38px;height:46px;border-radius:6px;background:var(--surface-2);border:1px solid var(--line);display:grid;place-items:center;color:var(--accent-strong);flex:none}
+[data-theme="dark"] .docs .dic{color:var(--accent)}
+.docs b{display:block;font-size:14px}
+.docs small{display:block;color:var(--muted);font-size:12.5px}
+.docs .btn{margin-left:auto}
+
+/* ---------- Toasts ---------- */
+.toasts{position:fixed;right:20px;bottom:20px;z-index:1000;display:grid;gap:10px;width:min(400px,100vw - 40px)}
+.toast{display:flex;align-items:center;gap:12px;padding:12px 14px 12px 16px;border-radius:var(--r-md);background:var(--text);color:var(--bg);box-shadow:var(--shadow-lg);font-size:14px;animation:tin .32s cubic-bezier(.2,.9,.3,1)}
+.toast.out{animation:tout .25s ease forwards}
+@keyframes tin{from{opacity:0;transform:translateY(12px)}}
+@keyframes tout{to{opacity:0;transform:translateX(20px)}}
+.toast .ic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 16%,transparent);flex:none}
+.toast .ic svg{width:15px;height:15px}
+.toast span{flex:1}
+.toast button{border:0;background:transparent;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;font-size:13px;white-space:nowrap}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1240px){ .kpis{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:1080px){
+  .hero{grid-template-columns:1fr;gap:40px}
+  .grid{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nav{display:none}
+  .top-actions .btn-label{display:none}
+  .top-actions .btn:not(.icon-btn){width:40px;padding:0}
+  .c-body{grid-template-columns:1fr}
+  .c-col.alt{border-left:0;border-top:1px solid var(--line)}
+  .alerts{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .wrap{width:min(1240px,100% - 28px)}
+  .pillars,.info-strip{grid-template-columns:1fr}
+  .types{grid-template-columns:1fr}
+  .days{grid-template-columns:repeat(3,1fr)}
+  .app-top-in{flex-wrap:wrap;height:auto;padding:12px 0}
+  .search{order:5;flex-basis:100%;max-width:none;margin:0}
+  .kbd{display:none}
+  .app-brand .brand-sub{display:none}
+  .agenda thead{display:none}
+  .agenda,.agenda tbody,.agenda tr,.agenda td{display:block}
+  .agenda tr{display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .agenda td{border:0;padding:0!important}
+  .agenda td.c-reason{grid-column:2/4;grid-row:2}
+  .agenda td.c-mode{grid-column:1;grid-row:2}
+  .agenda td.c-pay{grid-column:2/4;grid-row:3}
+  .agenda td.c-status{grid-column:3;grid-row:1}
+  .bk-form{grid-template-columns:1fr}
+  .two,.three,.add-task .row{grid-template-columns:1fr}
+  .rx-row{grid-template-columns:1fr 1fr}
+  .rx-row .input:first-child{grid-column:1/-1}
+  .rx-head{display:none}
+  .drawer-in{border-radius:0}
+  .kpi-val{font-size:32px}
+  .doctor{max-width:none}
+  .c-head{flex-wrap:wrap}
+  .paper{padding:30px 24px}
+  .pmeta{grid-template-columns:1fr 1fr}
+  .doc-scroll{padding:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+@media print{
+  html.printing body > *:not(#printArea){display:none!important}
+  html.printing #printArea{display:block}
+  html.printing body{background:#fff}
+  #printArea .paper{box-shadow:none;padding:0;max-width:none}
+  #printArea .draft{display:none}
+  @page{margin:16mm}
+}
+
+/* ---------- Landing additions (English edition) ---------- */
+.trust{display:flex;flex-wrap:wrap;gap:10px 28px;padding:0 0 56px;color:var(--muted);font-size:13.5px}
+.trust span{display:inline-flex;align-items:center;gap:8px}
+.trust svg.i{color:var(--accent)}
+.sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 32px;flex-wrap:wrap;margin-bottom:26px}
+.sec-h h2{font-size:clamp(30px,3.6vw,44px);font-weight:300;letter-spacing:-.02em}
+.sec-h h2 em{font-style:italic;color:var(--accent-strong)}
+[data-theme="dark"] .sec-h h2 em{color:var(--accent)}
+.sec-h p{color:var(--muted);max-width:38em}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:0;padding:0 0 80px;list-style:none;counter-reset:how}
+.how li{padding:26px;border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--line)}
+.how li::before{counter-increment:how;content:counter(how,decimal-leading-zero) " —";font-family:var(--serif);font-style:italic;color:var(--accent-strong);font-size:15px;display:block;margin-bottom:14px}
+[data-theme="dark"] .how li::before{color:var(--accent)}
+.how h3{font-size:23px;margin-bottom:8px}
+.how p{color:var(--muted);font-size:14.5px}
+.how .t{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:12px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em}
+.how .t svg.i{width:14px;height:14px}
+.prices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.price{padding:24px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow-sm);position:relative}
+.price.feat{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),var(--shadow)}
+.price .flag{position:absolute;top:-11px;left:20px;background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:3px 10px;border-radius:999px}
+.price h3{font-size:22px}
+.price .amt{font-family:var(--serif);font-size:42px;font-weight:300;line-height:1}
+.price .amt small{font-family:var(--sans);font-size:13px;color:var(--muted);margin-left:4px}
+.price .d{color:var(--muted);font-size:13.5px}
+.price ul{list-style:none;margin:0;padding:12px 0 0;border-top:1px solid var(--line);display:grid;gap:8px;font-size:13.5px;color:var(--muted)}
+.price li{display:flex;gap:8px;align-items:flex-start}
+.price li svg.i{width:15px;height:15px;color:var(--accent);margin-top:3px}
+.price .btn{margin-top:auto}
+.price-note{color:var(--muted);font-size:13px;padding:16px 0 80px}
+.reviews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-bottom:80px}
+.review{margin:0;padding:26px 4px 0;border-top:1px solid var(--line-strong)}
+.review .stars{color:var(--sand);letter-spacing:3px;font-size:14px}
+.review blockquote{margin:12px 0 16px;font-family:var(--serif);font-size:20px;line-height:1.42}
+.review figcaption{font-size:13px;color:var(--muted)}
+.review figcaption b{color:var(--text);font-weight:600;display:block}
+.faq{display:grid;gap:10px;max-width:860px;padding-bottom:40px}
+.faq details{border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);padding:0 20px}
+.faq summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:500;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:20px;color:var(--accent);line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--muted);padding:0 0 16px;font-size:14.5px}
+.emerg{display:flex;gap:12px;align-items:center;padding:14px 18px;border-radius:var(--r-md);background:var(--rose-soft);color:var(--rose);font-size:14px;margin-bottom:56px}
+.emerg span{color:var(--text)}
+.kbd-hint{font-size:12px;color:var(--faint)}
+@media (max-width:1080px){.prices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.how,.reviews,.prices{grid-template-columns:minmax(0,1fr)}.price{margin-top:6px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main-landing" id="skipLink">Skip to content</a>
+
+<div class="demo-bar" role="note" aria-label="Demo notice">
+  <div class="wrap demo-bar-in"><span class="dot" aria-hidden="true"></span><span id="cfgNotice"></span><a id="cfgCta" target="_blank" rel="noopener"></a></div>
+</div>
+
+<!-- ================= LANDING ================= -->
+<div id="landing">
+  <header class="topbar" id="landingTop">
+    <div class="wrap topbar-in">
+      <a class="brand" href="#" aria-label="NGK Online GP, home">
+        <span class="brand-mark" data-icon="leaf"></span>
+        <span><span class="brand-name">NGK</span><span class="brand-sub">Online GP · in English</span></span>
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#reserva">Availability</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <button class="btn icon-btn btn-ghost theme-toggle" data-action="toggle-theme" type="button"></button>
+      <button class="btn btn-primary" data-action="enter-app" type="button"><span data-icon="panel"></span>Doctor’s dashboard</button>
+    </div>
+  </header>
+
+  <main id="main-landing" tabindex="-1">
+    <section class="wrap hero">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>English-speaking GP · anywhere in Spain</span>
+        <h1>Your family doctor, <em>from your sofa</em> — and in your language.</h1>
+        <p class="lead">NGK is an online general practice for international residents in Spain. See a GP by video or message us from the app, wherever you live. We handle everyday health problems, review your blood tests, renew your regular medication and look after long-term conditions — calmly, and in English.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary btn-lg" href="#reserva"><span data-icon="calendar"></span>Check availability</a>
+          <button class="btn btn-lg" data-action="enter-app" type="button">See the clinic dashboard<span data-icon="arrow"></span></button>
+        </div>
+        <div class="doctor">
+          <span class="avatar lg">NG</span>
+          <div>
+            <b>Dr Nieves Gutiérrez</b>
+            <small>Family doctor · 14 years’ experience · Trained in Valencia &amp; London · Reg. no. 46/00000 (fictional)</small>
+            <p class="quote">“I’d rather spend ten more minutes talking than write a prescription nobody follows.”</p>
+          </div>
+        </div>
+      </div>
+      <div class="card booking" id="reserva" aria-labelledby="bkTitle">
+        <div id="bookingBody"></div>
+      </div>
+    </section>
+
+    <div class="wrap trust" aria-label="Why patients trust us">
+      <span><span data-icon="shield"></span>GDPR-compliant, encrypted video</span>
+      <span><span data-icon="pill"></span>Private e-prescriptions for Spanish pharmacies*</span>
+      <span><span data-icon="flask"></span>Blood tests at partner labs near you</span>
+      <span><span data-icon="card"></span>Card, Bizum or private insurance</span>
+    </div>
+
+    <section class="wrap pillars" id="enfoque" aria-label="Our approach">
+      <article class="pillar"><span class="num">01 — No travel</span><h3>Video or messages</h3><p>Talk to your doctor face to face on video, or write from the app with photos and documents attached. Messages are answered within 24 hours.</p></article>
+      <article class="pillar"><span class="num">02 — Tests</span><h3>Blood tests, no queues</h3><p>We order your tests at a partner lab close to home and go through the results with you as soon as they arrive — no translation needed.</p></article>
+      <article class="pillar"><span class="num">03 — Continuity</span><h3>Long-term care, done right</h3><p>Blood pressure, glucose or thyroid: log your readings in the app and we adjust your treatment with a private e-prescription. Always with the same doctor.</p></article>
+    </section>
+
+    <section class="wrap" id="how" aria-labelledby="howTitle">
+      <div class="sec-h"><h2 id="howTitle">How it <em>works</em></h2><p>From booking to treatment plan in under an hour — without a waiting room or a phrasebook.</p></div>
+      <ol class="how">
+        <li><h3>Book a slot</h3><p>Pick a consultation type, video or messages, and a time that suits you. Pay online or with your insurer.</p><span class="t"><span data-icon="clock"></span>2 minutes</span></li>
+        <li><h3>Talk to your doctor</h3><p>Join the video call from the app, or send your question with photos, readings or past reports. Same doctor every time.</p><span class="t"><span data-icon="video"></span>15–20 minutes</span></li>
+        <li><h3>Get your plan</h3><p>Your treatment plan, e-prescription and next check-up land in the app and your inbox, ready to show at any Spanish pharmacy.</p><span class="t"><span data-icon="file"></span>Right after the call</span></li>
+      </ol>
+    </section>
+
+    <section class="wrap" id="pricing" aria-labelledby="priceTitle">
+      <div class="sec-h"><h2 id="priceTitle">Simple, <em>upfront</em> pricing</h2><p>No registration fee and no surprises. Most private insurers in Spain reimburse our consultations.</p></div>
+      <div class="prices">
+        <article class="card price"><h3>GP consultation</h3><div class="amt">€45<small>/ visit</small></div><p class="d">For new problems: infections, pain, skin, sleep, anxiety…</p>
+          <ul><li><span data-icon="check"></span>20 minutes by video or messages</li><li><span data-icon="check"></span>E-prescription if needed</li><li><span data-icon="check"></span>Written plan in English</li></ul>
+          <button class="btn btn-primary" type="button" data-action="bk-pick" data-v="consulta">Book a consultation</button></article>
+        <article class="card price"><h3>Follow-up</h3><div class="amt">€35<small>/ visit</small></div><p class="d">Check-ups for ongoing problems or long-term conditions.</p>
+          <ul><li><span data-icon="check"></span>15 minutes with your usual doctor</li><li><span data-icon="check"></span>Treatment adjustments</li><li><span data-icon="check"></span>Readings reviewed from the app</li></ul>
+          <button class="btn" type="button" data-action="bk-pick" data-v="seguimiento">Book a follow-up</button></article>
+        <article class="card price"><h3>Test results review</h3><div class="amt">€40<small>/ visit</small></div><p class="d">We order the tests and explain every number with you.</p>
+          <ul><li><span data-icon="check"></span>Lab request at a partner centre</li><li><span data-icon="check"></span>Results explained in plain English</li><li><span data-icon="check"></span>Report you can keep</li></ul>
+          <button class="btn" type="button" data-action="bk-pick" data-v="analitica">Book a review</button></article>
+        <article class="card price feat"><span class="flag">Best value</span><h3>NGK Plus</h3><div class="amt">€19<small>/ month</small></div><p class="d">For families and long-term conditions. Cancel anytime.</p>
+          <ul><li><span data-icon="check"></span>Unlimited messages with your GP</li><li><span data-icon="check"></span>One video consultation a month</li><li><span data-icon="check"></span>15% off blood tests</li><li><span data-icon="check"></span>Repeat prescriptions in 24 h</li></ul>
+          <button class="btn btn-primary" type="button" data-action="plus-waitlist">Join the waiting list</button></article>
+      </div>
+      <p class="price-note">Prices include VAT where applicable. Demo prices — this clinic is fictional.</p>
+    </section>
+
+    <section class="wrap" aria-labelledby="revTitle">
+      <div class="sec-h"><h2 id="revTitle">What patients <em>say</em></h2><p>4.9 / 5 from 1,240 verified reviews* — a few of them below.</p></div>
+      <div class="reviews">
+        <figure class="review"><div class="stars" aria-label="5 out of 5">★★★★★</div><blockquote>“Finally a doctor who explains my blood results without me reaching for Google Translate.”</blockquote><figcaption><b>Claire M.</b>Retired teacher · Alicante</figcaption></figure>
+        <figure class="review"><div class="stars" aria-label="5 out of 5">★★★★★</div><blockquote>“My son had an ear infection at 9 pm. We had a video call, a plan and a pharmacy open nearby in twenty minutes.”</blockquote><figcaption><b>Tom &amp; Ana R.</b>Parents · Valencia</figcaption></figure>
+        <figure class="review"><div class="stars" aria-label="5 out of 5">★★★★★</div><blockquote>“My blood pressure is properly under control for the first time since I moved here. Same doctor, every time.”</blockquote><figcaption><b>Peter H.</b>Remote worker · Málaga</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="wrap" id="faq" aria-labelledby="faqTitle">
+      <div class="sec-h"><h2 id="faqTitle">Questions, <em>answered</em></h2></div>
+      <div class="faq">
+        <details><summary>Do I need to be registered with the Spanish health system?</summary><p>No. NGK is a private practice: you only need a valid ID and an address in Spain. If you already have a public GP, we can work alongside them and send you a report to share.</p></details>
+        <details><summary>Are your prescriptions valid at Spanish pharmacies?</summary><p>Our doctors issue private electronic prescriptions that any pharmacy in Spain can dispense. Some medicines always need an in-person assessment, and we’ll tell you if that’s the case.</p></details>
+        <details><summary>What if I need to be examined in person?</summary><p>We refer you to a partner clinic or lab near you for the examination, imaging or tests, and review the results with you online afterwards.</p></details>
+        <details><summary>Can I use my private insurance?</summary><p>Yes. We work directly with several insurers and give you an itemised invoice to claim back from the rest.</p></details>
+        <details><summary>Can you see children?</summary><p>Yes, from age 2, always with a parent or guardian present on the call.</p></details>
+      </div>
+    </section>
+
+    <section class="wrap info-strip" id="horario" aria-label="Opening hours, fees and coverage">
+      <div><h3>NGK · Online GP in English</h3><p>100% online care anywhere in Spain.<br>If you need a physical examination, a blood test or a scan, we refer you to a partner centre near you.</p></div>
+      <div><p class="k">Video consultation hours</p><p>Monday to Friday (CET)<br>9:00 – 14:00 · 16:00 – 19:30<br>Message consultations: reply within 24 h</p></div>
+      <div><p class="k">Fees</p><p>GP consultation €45 · Follow-up €35<br>Test results review €40 · Pay online or with your insurer</p></div>
+    </section>
+
+    <div class="wrap emerg" role="note"><span data-icon="alert"></span><span><b style="color:var(--rose)">Not for emergencies.</b> If you have chest pain, difficulty breathing or any other emergency, call <b>112</b> — it works in English across Spain.</span></div>
+
+    <footer class="wrap foot" data-cfg="foot"></footer>
+  </main>
+</div>
+
+<!-- ================= DASHBOARD ================= -->
+<div id="app" hidden>
+  <header class="app-top">
+    <div class="wrap app-top-in">
+      <a class="brand app-brand" href="#" data-action="go-landing" aria-label="Back to the NGK homepage">
+        <span class="brand-mark" data-icon="leaf"></span>
+        <span><span class="brand-name">NGK</span><span class="brand-sub">Clinic dashboard</span></span>
+      </a>
+      <div class="search" id="searchBox">
+        <span data-icon="search"></span>
+        <label class="sr-only" for="q">Search patients, appointments and notes</label>
+        <input class="input" id="q" type="search" autocomplete="off" placeholder="Search patients, appointments or notes…" aria-controls="results" aria-expanded="false">
+        <span class="kbd" aria-hidden="true">/</span>
+        <div class="results" id="results" role="region" aria-label="Search results" hidden></div>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-primary" data-action="new-appt" type="button" aria-label="New appointment" title="New appointment (N)"><span data-icon="plus"></span><span class="btn-label">New appointment</span></button>
+        <button class="btn" data-action="quick-note" type="button" aria-label="Add a quick note" title="Quick note (M)"><span data-icon="note"></span><span class="btn-label">Quick note</span></button>
+        <button class="btn icon-btn btn-ghost theme-toggle" data-action="toggle-theme" type="button"></button>
+        <button class="btn icon-btn btn-ghost" data-action="go-landing" type="button" aria-label="Leave the dashboard and go back to the homepage"><span data-icon="logout"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="main-app" tabindex="-1">
+    <div class="toolbar">
+      <div><h1 id="greeting"></h1><p class="sub" id="subline"></p></div>
+      <div class="filters" role="group" aria-label="Schedule filters">
+        <label class="sr-only" for="daySel">Day</label>
+        <select class="select" id="daySel"></select>
+        <div class="seg" role="group" aria-label="Time of day" id="franjaSeg">
+          <button type="button" data-action="franja" data-v="todas" aria-pressed="true">All day</button>
+          <button type="button" data-action="franja" data-v="manana" aria-pressed="false">Morning</button>
+          <button type="button" data-action="franja" data-v="tarde" aria-pressed="false">Afternoon</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="kpis" id="kpis" aria-label="Today’s indicators"></section>
+
+    <div class="grid">
+      <section class="card panel" aria-labelledby="agendaTitle">
+        <div class="panel-head">
+          <div><h2 id="agendaTitle">Today’s schedule</h2><p id="agendaSub"></p></div>
+          <div class="progress" id="agendaProgress"></div>
+        </div>
+        <div id="agendaWrap"></div>
+        <div class="legend" aria-hidden="true">
+          <span>Status (click to advance):</span>
+          <span><span class="dot" style="color:var(--sand)"></span>Booked</span>
+          <span><span class="dot" style="color:var(--sky)"></span>In waiting room / Message received</span>
+          <span><span class="dot" style="color:var(--accent)"></span>In consultation</span>
+          <span><span class="dot" style="color:var(--faint)"></span>Seen</span>
+          <span style="margin-left:auto">Payment: click the amount to record it · Shortcuts: / search · N appointment · M note</span>
+        </div>
+      </section>
+
+      <div class="col">
+        <section class="card next" id="nextCard" aria-label="Current consultation and next patient"></section>
+
+        <section class="card panel" aria-labelledby="tasksTitle">
+          <div class="panel-head">
+            <div><h2 id="tasksTitle">Tests &amp; reports</h2><p>Requested → Received → Shared with patient.</p></div>
+            <button class="btn btn-sm" type="button" data-action="toggle-add-task" aria-expanded="false" aria-controls="addTask"><span data-icon="plus"></span>Task</button>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Filter tasks" id="taskTabs"></div>
+          <form class="add-task" id="addTask" hidden novalidate>
+            <div class="field">
+              <label for="tText">New task or request</label>
+              <input class="input" id="tText" placeholder="e.g. Thyroid profile and ferritin" required maxlength="120">
+            </div>
+            <div class="row">
+              <label class="sr-only" for="tTipo">Type</label>
+              <select class="select" id="tTipo"><option>Lab test</option><option>Imaging</option><option>Report</option><option>Follow-up</option></select>
+              <label class="sr-only" for="tPid">Patient</label>
+              <select class="select" id="tPid"></select>
+              <label class="sr-only" for="tPrio">Priority</label>
+              <select class="select" id="tPrio"><option value="media">Medium priority</option><option value="alta">High priority</option><option value="baja">Low priority</option></select>
+            </div>
+            <div style="display:flex;gap:8px;justify-content:flex-end">
+              <button class="btn btn-sm btn-ghost" type="button" data-action="toggle-add-task">Cancel</button>
+              <button class="btn btn-sm btn-primary" type="submit">Add</button>
+            </div>
+          </form>
+          <ul class="tasks" id="tasks"></ul>
+        </section>
+
+        <section class="card panel" aria-labelledby="notesTitle">
+          <div class="panel-head">
+            <div><h2 id="notesTitle">Recent notes</h2><p>Latest follow-up entries.</p></div>
+            <button class="btn btn-sm" type="button" data-action="quick-note"><span data-icon="note"></span>Note</button>
+          </div>
+          <ul class="notes" id="notes"></ul>
+        </section>
+      </div>
+    </div>
+    <footer class="foot" data-cfg="foot"></footer>
+  </main>
+</div>
+
+<!-- ================= DIALOGS ================= -->
+<dialog class="modal" id="apptModal" aria-labelledby="apptTitle">
+  <form class="modal-in" id="apptForm" novalidate>
+    <div class="modal-head">
+      <div><h2 id="apptTitle">New appointment</h2><p>It will be added to the schedule straight away.</p></div>
+      <button class="btn icon-btn btn-ghost" type="button" data-action="close-dialog" aria-label="Close"><span data-icon="x"></span></button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label for="aName">Patient</label>
+        <input class="input" id="aName" list="patientList" placeholder="Find a patient or type a new name" required autocomplete="off">
+        <datalist id="patientList"></datalist>
+        <span class="hint" id="aNameHint">If they’re not on file, a new record will be created.</span>
+      </div>
+      <div class="two">
+        <div class="field"><label for="aDate">Day</label><select class="select" id="aDate"></select></div>
+        <div class="field"><label for="aTime">Time</label><select class="select" id="aTime"></select></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="aTipo">Visit type</label>
+          <select class="select" id="aTipo"><option value="consulta">GP consultation · €45</option><option value="seguimiento" selected>Follow-up · €35</option><option value="analitica">Test results review · €40</option></select>
+        </div>
+        <div class="field">
+          <span class="label" id="aModeLbl">Format</span>
+          <div class="seg" role="group" aria-labelledby="aModeLbl" id="aMode">
+            <button type="button" data-mode="video" aria-pressed="true"><span data-icon="video"></span>Video</button>
+            <button type="button" data-mode="chat" aria-pressed="false"><span data-icon="chat"></span>Messages</button>
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="aReason">Reason for visit</label>
+        <input class="input" id="aReason" list="reasonList" placeholder="e.g. Blood pressure check" required maxlength="80">
+        <datalist id="reasonList"><option>Blood pressure check</option><option>Blood test review</option><option>Repeat prescription</option><option>Chest infection</option><option>Lower back pain</option><option>Anxiety and insomnia</option></datalist>
+      </div>
+      <p class="err" id="apptErr" role="alert"></p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" type="button" data-action="close-dialog">Cancel</button>
+      <button class="btn btn-primary" type="submit"><span data-icon="check"></span>Create appointment</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="modal" id="noteModal" aria-labelledby="noteTitle">
+  <form class="modal-in" id="noteForm" novalidate>
+    <div class="modal-head">
+      <div><h2 id="noteTitle">Quick note</h2><p>Saved to the patient’s record.</p></div>
+      <button class="btn icon-btn btn-ghost" type="button" data-action="close-dialog" aria-label="Close"><span data-icon="x"></span></button>
+    </div>
+    <div class="modal-body">
+      <div class="two">
+        <div class="field"><label for="nPid">Patient</label><select class="select" id="nPid"></select></div>
+        <div class="field"><label for="nTag">Note type</label>
+          <select class="select" id="nTag"><option>Follow-up</option><option>Progress</option><option>Treatment</option><option>Result</option><option>Admin</option></select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="nText">Note</label>
+        <textarea class="textarea" id="nText" placeholder="Write your clinical observation…" required maxlength="400"></textarea>
+      </div>
+      <label class="checkline"><input type="checkbox" class="check" id="nTask"> Also create a follow-up task</label>
+      <p class="err" id="noteErr" role="alert"></p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" type="button" data-action="close-dialog">Cancel</button>
+      <button class="btn btn-primary" type="submit"><span data-icon="check"></span>Save note</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="consult" id="consultModal" aria-labelledby="consultTitle">
+  <form class="modal-in" id="consultForm" novalidate></form>
+</dialog>
+
+<dialog class="docm" id="docModal" aria-labelledby="docTitle">
+  <div class="modal-in">
+    <div class="doc-bar">
+      <h2 id="docTitle">Document preview</h2>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-sm btn-primary" type="button" data-action="print-doc"><span data-icon="print"></span>Print / PDF</button>
+        <button class="btn btn-sm icon-btn btn-ghost" type="button" data-action="close-dialog" aria-label="Close preview"><span data-icon="x"></span></button>
+      </div>
+    </div>
+    <div class="doc-scroll" id="docBody"></div>
+  </div>
+</dialog>
+
+<dialog class="drawer" id="drawer" aria-labelledby="drawerName">
+  <div class="drawer-in" id="drawerIn"></div>
+</dialog>
+
+<div class="menu" id="payMenu" role="menu" aria-label="Record payment" hidden></div>
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+<div id="printArea" aria-hidden="true"></div>
+
+<script>
+/* ============================================================
+   CREDITS · edit these three values to personalise the credits
+   (demo notice, footers and the footer of printed documents).
+   ============================================================ */
+var CFG = { name: 'Your name or brand', url: 'https://your-site.com', cta: 'See my work' };
+
+(() => {
+'use strict';
+
+/* ================== Icons ================== */
+const ICONS = {
+  leaf:'<path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15Z"/><path d="M5 19c3-4 6-7 10-10"/>',
+  panel:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/>',
+  calendar:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/>',
+  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  search:'<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  note:'<path d="M5 4h10l4 4v12H5z"/><path d="M14 4v5h5M8.5 13h7M8.5 16.5h4.5"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>',
+  moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/>',
+  logout:'<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l-4-4 4-4M6 12h10"/>',
+  x:'<path d="M6 6l12 12M18 6 6 18"/>',
+  check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  video:'<rect x="3" y="6" width="12.5" height="12" rx="2.5"/><path d="m15.5 10.5 5-3v9l-5-3"/>',
+  clinic:'<path d="M4 20V8l8-4 8 4v12"/><path d="M12 9v6M9 12h6M3 20h18"/>',
+  sofa:'<path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3z"/><path d="M6 18v2M18 18v2"/>',
+  flask:'<path d="M9.5 3.5h5M10 3.5v6L4.8 18a2 2 0 0 0 1.7 3h11a2 2 0 0 0 1.7-3L14 9.5v-6"/><path d="M7 15h10"/>',
+  micro:'<path d="M9 4h4l-1 7H10z"/><path d="M11 11v3M6 20h12M8 20a6 6 0 0 1 3-6M14 9a5 5 0 0 1 3 8"/>',
+  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  next:'<path d="m9 6 6 6-6 6"/>',
+  file:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6.5 8-6.5s7.2 2.5 8 6.5"/>',
+  steth:'<path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/>',
+  alert:'<path d="M12 3.5 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.2v.1"/>',
+  pill:'<rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="m9.2 8 5.6 8"/>',
+  euro:'<path d="M17 6.5A6.5 6.5 0 1 0 17 17.5"/><path d="M4.5 10.5h9M4.5 13.5h9"/>',
+  card:'<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h3"/>',
+  cash:'<rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9.5v5M17.5 9.5v5"/>',
+  shield:'<path d="M12 3.5 5 6v5.5c0 4.3 3 7.6 7 9 4-1.4 7-4.7 7-9V6z"/><path d="m9 12 2 2 4-4"/>',
+  print:'<path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="8" rx="2"/><path d="M7 14h10v6.5H7z"/>',
+  trash:'<path d="M4.5 7h15M10 11v6M14 11v6M6.5 7l1 13h9l1-13M9.5 7V4h5v3"/>',
+  eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>',
+  camera:'<path d="M4 8h3l1.6-2.5h6.8L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  mic:'<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>',
+  phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+  share:'<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20.5h8M12 16.5v4M12 13V8M9.5 10.5 12 8l2.5 2.5"/>',
+  chat:'<path d="M4 5.5h16v10H10l-4.5 3.5v-3.5H4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+  xray:'<rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M12 6.5v11M9 9h6M8.5 12h7M9 15h6"/>'
+};
+const icon = (n, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[n] || ''}</svg>`;
+document.querySelectorAll('[data-icon]').forEach(el => { if (el.className) el.innerHTML = icon(el.dataset.icon); else el.outerHTML = icon(el.dataset.icon); });
+
+/* ================== Utilities ================== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const uid = (p = 'id') => p + Math.random().toString(36).slice(2, 9);
+const eur = n => '€' + n.toLocaleString('en-GB');
+const num = n => Number(n).toLocaleString('en-GB', { maximumFractionDigits: 1 });
+const plural = (n, one, many) => `${n} ${n === 1 ? one : (many || one + 's')}`;
+
+const today = new Date(); today.setHours(0, 0, 0, 0);
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const fromIso = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const toWeekday = d => { let x = new Date(d); while (x.getDay() === 0 || x.getDay() === 6) x = addDays(x, 1); return x; };
+const TODAY = iso(today), TOMORROW = iso(addDays(today, 1));
+const fLong = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+const fShort = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' });
+const fFull = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const fWd = new Intl.DateTimeFormat('en-GB', { weekday: 'short' });
+const fTime = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit' });
+
+function workdays(n) {
+  const out = []; let d = new Date(today);
+  while (out.length < n) { const w = d.getDay(); if (w !== 0 && w !== 6) out.push(iso(d)); d = addDays(d, 1); }
+  return out;
+}
+const W = workdays(10);
+const D0 = W[0], D1 = W[1];
+function dayLabel(s, long = true) {
+  if (s === TODAY) return 'Today';
+  if (s === TOMORROW) return 'Tomorrow';
+  return long ? cap(fLong.format(fromIso(s))) : cap(fShort.format(fromIso(s)));
+}
+function dueLabel(s) {
+  if (s < TODAY) return 'Overdue';
+  if (s === TODAY) return 'Due today';
+  if (s === TOMORROW) return 'Due tomorrow';
+  return 'Due ' + fShort.format(fromIso(s));
+}
+function whenLabel(d) {
+  const day = iso(d);
+  if (day === TODAY) return 'Today, ' + fTime.format(d);
+  if (day === iso(addDays(today, -1))) return 'Yesterday, ' + fTime.format(d);
+  const diff = Math.round((today - fromIso(day)) / 864e5);
+  if (diff > 0 && diff < 30) return `${diff} days ago`;
+  return fShort.format(d) + ' ' + d.getFullYear();
+}
+const ago = (days, h = 10, m = 0) => { const d = addDays(today, -days); d.setHours(h, m); return d; };
+const agoIso = days => iso(addDays(today, -days));
+
+const SLOTS = [];
+for (let h = 9; h < 14; h++) SLOTS.push(`${String(h).padStart(2, '0')}:00`, `${String(h).padStart(2, '0')}:30`);
+for (let h = 16; h < 19; h++) SLOTS.push(`${h}:00`, `${h}:30`);
+SLOTS.push('19:00');
+const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+
+/* ================== Fees ================== */
+/* formats: 'video' (live video call) · 'chat' (asynchronous message consultation, with photos and documents from the app) */
+const TIPOS = {
+  consulta:    { label: 'GP consultation',     min: 20, precio: 45, modos: ['video', 'chat'] },
+  seguimiento: { label: 'Follow-up',           min: 15, precio: 35, modos: ['video', 'chat'] },
+  analitica:   { label: 'Test results review', min: 15, precio: 40, modos: ['chat', 'video'] }
+};
+const MODO = { video: 'Video call', chat: 'Message consultation' };
+const PAY = { pendiente: 'Awaiting payment', tarjeta: 'Paid online · Card', bizum: 'Paid online · Bizum', aseguradora: 'Insurer' };
+const PAY_SHORT = { pendiente: 'Unpaid', tarjeta: 'Card', bizum: 'Bizum', aseguradora: 'Insurer' };
+const PAY_ICON = { pendiente: 'clock', tarjeta: 'card', bizum: 'phone', aseguradora: 'shield' };
+
+/* ================== Fictional data ================== */
+const P = {};
+function addPatient(o) {
+  const id = o.id || uid('p');
+  P[id] = Object.assign({ edad: null, nhc: '', ciudad: null, alergias: ['No known allergies'], medicacion: [], antecedentes: 'No relevant history recorded.', revisiones: [], hallazgos: [], etiqueta: null }, o, { id });
+  if (!P[id].nhc) P[id].nhc = 'NG-' + String(2000 + Object.keys(P).length * 41).padStart(5, '0');
+  return P[id];
+}
+/* Patients all over Spain (online clinic for international residents) */
+[
+  { id:'p1', nombre:'Sarah Mitchell', edad:34, ciudad:'Madrid', antecedentes:'Symptomatic subclinical hypothyroidism diagnosed 4 months ago.', etiqueta:'Long-term condition', revisiones:[[42,'TSH check after dose adjustment']],
+    medicacion:['Levothyroxine 50 mcg · 1 tablet on an empty stomach'] },
+  { id:'p2', nombre:'David Hughes', edad:61, ciudad:'Valencia', alergias:['Penicillin'], antecedentes:'High blood pressure and high cholesterol. Ex-smoker since 2019. Father had a heart attack at 58.', etiqueta:'Cardiovascular risk', revisiones:[[90,'Blood pressure and lipid profile check']],
+    medicacion:['Enalapril 20 mg · once a day','Atorvastatin 20 mg · at night'] },
+  { id:'p3', nombre:'Nuria Castell', edad:41, ciudad:'Bilbao', antecedentes:'Migraine without aura since adolescence. Keeps a headache diary in the app.', etiqueta:'Long-term condition', revisiones:[[60,'Headache diary review']],
+    medicacion:['Amitriptyline 10 mg · at night','Rizatriptan 10 mg · as needed during attacks'] },
+  { id:'p4', nombre:'Emma Lindqvist', edad:47, ciudad:'Seville', alergias:['Aspirin (bronchospasm)'], antecedentes:'Mild persistent asthma and grass-pollen hay fever.', etiqueta:'Long-term condition', revisiones:[[21,'Chest infection review']],
+    medicacion:['Budesonide/formoterol 160/4.5 · 1 puff every 12 h','Salbutamol 100 mcg · as needed','Loratadine 10 mg · in spring'] },
+  { id:'p5', nombre:'Oliver Bennett', edad:8, ciudad:'Zaragoza', antecedentes:'Middle-ear infection 6 months ago. Vaccinations up to date. Joins calls with his mother.', etiqueta:'Paediatric',
+    medicacion:['Paracetamol 160 mg/5 ml · if fever'] },
+  { id:'p6', nombre:'Graham Clarke', edad:72, ciudad:'Valencia', alergias:['Metamizole'], antecedentes:'Type 2 diabetes since 2018, high blood pressure. Lives alone; his daughter helps him with the app.', etiqueta:'Awaiting results', revisiones:[[30,'Review after blood test results']],
+    medicacion:['Metformin 850 mg · every 12 h','Enalapril 10 mg · once a day','Atorvastatin 20 mg · at night'] },
+  { id:'p7', nombre:'Lucía Ferrer', edad:29, ciudad:'A Coruña', antecedentes:'Iron-deficiency anaemia due to heavy periods. Vegetarian diet.', revisiones:[[60,'Ferritin check']], medicacion:['Oral iron 80 mg · every other day'] },
+  { id:'p8', nombre:'Mark Jansen', edad:38, ciudad:'Málaga', antecedentes:'Mechanical low back pain for 3 weeks after moving house. Desk job.', medicacion:['Ibuprofen 600 mg · as needed, max. 3 a day'] },
+  { id:'p9', nombre:'Leo Moreau', edad:23, ciudad:'Barcelona', antecedentes:'Student. No medical history. First consultation.', etiqueta:'First visit' },
+  { id:'p10', nombre:'Helen Price', edad:55, ciudad:'Palma', alergias:['Sulfonamides'], antecedentes:'Menopause 2 years ago. Hot flushes and poor sleep.', revisiones:[[60,'Assess response to lifestyle measures and treatment']] },
+  { id:'p11', nombre:'Teresa Albiol', edad:44, ciudad:'Valladolid', antecedentes:'Annual check-up. Family history of diabetes.', revisiones:[[365,'Annual check-up']] },
+  { id:'p12', nombre:'Jordi Benlloch', edad:36, ciudad:'Girona', antecedentes:'Seasonal allergic rhinoconjunctivitis.', revisiones:[[150,'Check before spring']], medicacion:['Bilastine 20 mg · once a day in spring'] },
+  { id:'p13', nombre:'Chloé Dubois', edad:27, ciudad:'Castellón', antecedentes:'Two episodes of cystitis in the past year.' },
+  { id:'p14', nombre:'Isabel Montoro', edad:52, ciudad:'Murcia', antecedentes:'Occasional palpitations at rest. High coffee intake.', etiqueta:'First visit' },
+  { id:'p15', nombre:'Daniel Walsh', edad:31, ciudad:'Alicante', antecedentes:'Heartburn after meals for 2 months.' },
+  { id:'p16', nombre:'Mia Schneider', edad:15, ciudad:'Teruel', antecedentes:'Childhood asthma. Uses a spacer.', etiqueta:'Paediatric', medicacion:['Salbutamol 100 mcg with spacer · as needed'] },
+  { id:'p17', nombre:'Francis Gill', edad:78, ciudad:'Oviedo', alergias:['Sulfonamides'], antecedentes:'Permanent atrial fibrillation. Mild kidney impairment.', etiqueta:'Multiple medications',
+    medicacion:['Apixaban 5 mg · every 12 h','Bisoprolol 2.5 mg · once a day','Omeprazole 20 mg · before breakfast'] },
+  { id:'p18', nombre:'Ana Pastor', edad:39, ciudad:'Granada', alergias:['Latex'], antecedentes:'Shift-work nurse. Recurrent neck muscle strain.', medicacion:['Paracetamol 1 g · as needed'] }
+].forEach((p, i) => addPatient(Object.assign({}, p, {
+  nhc: 'NG-' + String(1187 + i * 53).padStart(5, '0'),
+  revisiones: (p.revisiones || []).map(([d, t]) => ({ date: iso(toWeekday(addDays(today, d))), texto: t }))
+})));
+
+/* Readings and follow-up results (blood pressure, blood tests, weight…) */
+const H = (pid, zona, days, valor, unidad, texto) => P[pid].hallazgos.push({ zona, date: agoIso(days), valor, unidad, texto });
+H('p2','Systolic blood pressure (home)',400,152,'mmHg','Started enalapril 10 mg.');
+H('p2','Systolic blood pressure (home)',182,138,'mmHg','Enalapril increased to 20 mg.');
+H('p2','Systolic blood pressure (home)',0,131,'mmHg','Well controlled. 7-day average.');
+H('p2','LDL cholesterol',182,162,'mg/dL','Started atorvastatin.');
+H('p2','LDL cholesterol',20,104,'mg/dL','Almost at target (<100).');
+H('p6','HbA1c',300,8.4,'%','Poor control. Diet and adherence reinforced.');
+H('p6','HbA1c',120,7.6,'%','Improving. Continue metformin.');
+H('p6','Weight',300,92,'kg','BMI 31.');
+H('p6','Weight',120,88,'kg','Lost 4 kg.');
+H('p1','TSH',120,7.8,'mIU/L','Started levothyroxine 25 mcg.');
+H('p1','TSH',42,6.1,'mIU/L','Increased to 50 mcg.');
+H('p1','TSH',0,4.9,'mIU/L','In range. No symptoms.');
+H('p3','Migraine days per month',90,9,'days','Started amitriptyline.');
+H('p3','Migraine days per month',0,5,'days','Good response.');
+H('p7','Ferritin',60,9,'ng/mL','Iron deficiency. Started oral iron.');
+H('p11','LDL cholesterol',365,128,'mg/dL','Dietary advice.');
+H('p12','Nasal symptoms (0–10 scale)',240,7,'points','Spring peak.');
+
+const S = {
+  view: 'landing', day: D0, franja: 'todas', query: '', taskFilter: 'pendientes',
+  openPid: null, drawerTab: 'resumen', drawerReq: false, flash: null, freshNote: null,
+  appts: [], tasks: [], notes: [], docs: []
+};
+const A = (date, time, pid, motivo, tipo, modo, estado, cobro = 'pendiente', dur = null) =>
+  S.appts.push({ id: uid('a'), date, time, pid, motivo, tipo, modo, estado, cobro, dur, web: false, startAt: null });
+A(D0,'09:00','p1','Hypothyroidism · TSH result','analitica','chat','atendido','tarjeta',9);
+A(D0,'09:30','p2','High blood pressure · home readings check','seguimiento','video','atendido','aseguradora',14);
+A(D0,'10:00','p3','Migraine · treatment review','seguimiento','video','atendido','bizum',17);
+A(D0,'10:30','p4','Cough and fever for 3 days','consulta','video','consulta','tarjeta');
+A(D0,'11:00','p5','Fever and earache','consulta','video','sala','tarjeta');
+A(D0,'11:30','p6','Type 2 diabetes · blood test results','analitica','video','sala','aseguradora');
+A(D0,'12:00','p7','Tiredness · ferritin review','analitica','video','pendiente','bizum');
+A(D0,'12:30','p8','Low back pain · follow-up','seguimiento','chat','sala','tarjeta');
+A(D0,'13:30','p9','Anxiety and insomnia','consulta','video','pendiente');
+A(D0,'16:00','p10','Menopause · hot flushes','seguimiento','video','pendiente','tarjeta');
+A(D0,'16:30','p11','Annual check-up · blood test review','analitica','chat','pendiente','aseguradora');
+A(D0,'17:30','p12','Hay fever · check','seguimiento','video','pendiente');
+A(D0,'18:00','p13','Pain when urinating','consulta','chat','pendiente','tarjeta');
+A(D1,'09:00','p14','Occasional palpitations','consulta','video','pendiente','tarjeta');
+A(D1,'09:30','p15','Heartburn','consulta','video','pendiente');
+A(D1,'10:30','p16','Asthma · inhaler check','seguimiento','video','pendiente','bizum');
+A(D1,'12:00','p17','Atrial fibrillation · medication review','seguimiento','video','pendiente','aseguradora');
+A(D1,'13:00','p4','Chest infection · review','seguimiento','chat','pendiente');
+A(D1,'16:00','p18','Neck strain · follow-up','seguimiento','chat','pendiente','tarjeta');
+A(D1,'17:00','p2','Lipid profile results','analitica','chat','pendiente','aseguradora');
+S.appts.find(a => a.estado === 'consulta').startAt = Date.now() - 11 * 60000 - 24000;
+
+const isTest = t => t.tipo === 'Lab test' || t.tipo === 'Imaging';
+const TFLOW = ['solicitada', 'recibida', 'comunicada'];
+const TLBL = { solicitada: 'Requested', recibida: 'Received', comunicada: 'Shared with patient' };
+const T = (texto, tipo, pid, dueOff, prio, estado) => {
+  const t = { id: uid('t'), texto, tipo, pid, due: iso(addDays(today, dueOff)), prio, estado: estado || null, done: false };
+  t.done = isTest(t) ? t.estado === 'comunicada' : estado === 'hecha';
+  S.tasks.push(t);
+};
+T('HbA1c, glucose and kidney function','Lab test','p6',0,'alta','recibida');
+T('Ferritin, iron and vitamin B12','Lab test','p7',0,'media','recibida');
+T('Chest X-ray (partner centre)','Imaging','p4',1,'alta','solicitada');
+T('Insurance report: neck strain','Report','p18',2,'media');
+T('Review blood pressure readings sent from the app','Follow-up','p2',1,'baja');
+T('Medication letter for travel abroad','Report','p17',4,'baja');
+T('Lipid profile and liver enzymes','Lab test','p2',-20,'media','comunicada');
+T('Renew levothyroxine prescription','Follow-up','p1',0,'media','hecha');
+
+const N = (pid, text, tag, at) => S.notes.push({ id: uid('n'), pid, text, tag, at });
+N('p1','TSH 4.9 after dose change. No symptoms. Continue levothyroxine 50 mcg. Repeat in 6 weeks.','Progress',ago(0,9,9));
+N('p2','7-day home BP average 131/82. Well controlled. Continue enalapril 20 mg.','Progress',ago(0,9,44));
+N('p3','Migraine days down from 9 to 5 a month on amitriptyline. Well tolerated. Continue.','Progress',ago(0,10,17));
+N('p6','Diabetes check blood test done at partner lab. Awaiting review.','Result',ago(12,11,40));
+N('p4','Asthma well controlled. Inhaler technique reviewed over video.','Treatment',ago(35,17,5));
+N('p1','Started levothyroxine for symptomatic subclinical hypothyroidism.','Treatment',ago(120,12,0));
+N('p5','Ear infection resolved with amoxicillin. Video review with mother, no concerns.','Follow-up',ago(180,16,30));
+N('p7','Ferritin 9. Oral iron every other day. Re-check in 2 months.','Follow-up',ago(60,12,20));
+N('p12','Seasonal rhinitis. Good response to bilastine in spring.','Follow-up',ago(60,17,45));
+N('p10','Frequent hot flushes. Discussed lifestyle measures and treatment options.','Treatment',ago(75,16,10));
+
+let docSeq = 137;
+const newDocNum = d => `NGK-${d.getFullYear()}-${String(docSeq++).padStart(4, '0')}`;
+function addDoc(o) { const d = Object.assign({ id: uid('d'), items: [], indicaciones: '', evolucion: '', revision: null }, o); d.num = newDocNum(d.date); S.docs.push(d); return d; }
+addDoc({ pid:'p1', date: ago(0,9,11), tipo:'Treatment plan & advice', motivo:'Hypothyroidism · TSH result', modo:'chat',
+  evolucion:'TSH 4.9 mIU/L after dose adjustment (previously 6.1). No symptoms.',
+  items:[{ med:'Levothyroxine 50 mcg', pos:'1 tablet on an empty stomach, 30 min before breakfast', dur:'Long-term' }],
+  indicaciones:'Do not take it together with calcium or iron supplements (leave 4 hours between them). Let us know if you notice palpitations or feel jittery.',
+  revision:{ date: iso(toWeekday(addDays(today, 42))), time:'09:30', modo:'chat' } });
+addDoc({ pid:'p2', date: ago(0,9,46), tipo:'Online consultation report', motivo:'High blood pressure · home readings check', modo:'video',
+  evolucion:'7-day home BP average: 131/82 mmHg. LDL 104 mg/dL. No symptoms. Well controlled on current treatment.',
+  indicaciones:'Low-salt diet and a 30-minute walk every day. Keep logging your blood pressure in the app two days a week.',
+  revision:{ date: iso(toWeekday(addDays(today, 90))), time:'10:00', modo:'video' } });
+addDoc({ pid:'p4', date: ago(35,17,10), tipo:'Treatment plan & advice', motivo:'Asthma · treatment review', modo:'video',
+  items:[{ med:'Budesonide/formoterol 160/4.5', pos:'1 puff every 12 hours', dur:'Ongoing' },{ med:'Salbutamol 100 mcg', pos:'2 puffs if short of breath', dur:'As needed' }],
+  indicaciones:'Rinse your mouth after the preventer inhaler. Get in touch if you need salbutamol more than twice a week.' });
+
+/* Slots taken "elsewhere" for the booking preview */
+const ext = {};
+function seeded(str) { let h = 2166136261; for (const c of str) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => { h += 0x6D2B79F5; let t = h; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function extFor(date) {
+  if (!ext[date]) { const r = seeded('ngk' + date); ext[date] = new Set(SLOTS.filter(() => r() < 0.42)); }
+  return ext[date];
+}
+const apptAt = (date, time) => S.appts.find(a => a.date === date && a.time === time);
+function isPast(date, time) {
+  if (date !== TODAY) return false;
+  const now = new Date(); return toMin(time) < now.getHours() * 60 + now.getMinutes() + 30;
+}
+const slotTaken = (date, time) => !!apptAt(date, time) || extFor(date).has(time) || isPast(date, time);
+const freeSlots = date => SLOTS.filter(t => !slotTaken(date, t));
+const panelFree = date => SLOTS.filter(t => !apptAt(date, t) && !isPast(date, t));
+
+/* ================== Credits (CFG) ================== */
+const safeUrl = u => /^https?:\/\//i.test(String(u || '')) ? String(u) : '#';
+function applyCredits() {
+  const name = esc(CFG.name), url = esc(safeUrl(CFG.url)), cta = esc(CFG.cta);
+  $('#cfgNotice').innerHTML = `Portfolio demo by <b>${name}</b>. All patients, diagnoses and data are fictional.`;
+  const a = $('#cfgCta'); a.href = safeUrl(CFG.url); a.textContent = `${CFG.cta} →`;
+  $$('[data-cfg="foot"]').forEach(el => {
+    el.innerHTML = `<span>NGK is a fictional online GP practice. All patients, diagnoses, treatments, reviews, fees and contact details are invented for demonstration purposes and have no clinical value. *Figures and claims are part of the demo.</span>
+      <span>Design &amp; development: <a href="${url}" target="_blank" rel="noopener">${name}</a> · <a href="${url}" target="_blank" rel="noopener">${cta} →</a></span>`;
+  });
+}
+applyCredits();
+
+/* ================== Theme ================== */
+function applyThemeButtons() {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  $$('.theme-toggle').forEach(b => {
+    b.innerHTML = icon(dark ? 'sun' : 'moon');
+    b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    b.setAttribute('aria-pressed', String(dark));
+    b.title = dark ? 'Light mode' : 'Dark mode';
+  });
+}
+function toggleTheme() {
+  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  try { localStorage.setItem('ngk-theme', next); } catch (e) {}
+  applyThemeButtons();
+}
+applyThemeButtons();
+
+/* ================== Toasts ================== */
+function toast(msg, opts = {}) {
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.setAttribute('role', 'status');
+  el.innerHTML = `<span class="ic">${icon(opts.icon || 'check')}</span><span>${msg}</span>${opts.action ? `<button type="button">${esc(opts.action)}</button>` : ''}`;
+  const box = $('#toasts'); box.appendChild(el);
+  const kill = () => { if (!el.isConnected) return; el.classList.add('out'); setTimeout(() => el.remove(), reduceMotion() ? 0 : 250); };
+  if (opts.action) el.querySelector('button').addEventListener('click', () => { opts.onAction && opts.onAction(); kill(); });
+  setTimeout(kill, opts.action ? 6500 : 4200);
+  while (box.children.length > 4) box.firstElementChild.remove();
+}
+
+/* ================== Render helpers ================== */
+const initials = n => n.split(' ').filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+const tint = id => { let h = 0; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0; return ['', 't1', 't2', 't3'][h % 4]; };
+const avatar = (p, extra = '') => `<span class="avatar ${tint(p.id)} ${extra}" aria-hidden="true">${esc(initials(p.nombre))}</span>`;
+const ESTADOS = ['pendiente', 'sala', 'consulta', 'atendido'];
+const EST_LBL = { pendiente: 'Booked', sala: 'In waiting room', consulta: 'In consultation', atendido: 'Seen' };
+/* For message consultations, "waiting room" means the patient has already sent their question */
+const estLabel = (a, e = a.estado) => e === 'sala' && a.modo === 'chat' ? 'Message received' : EST_LBL[e];
+const modeChip = m => m === 'chat' ? `<span class="chip chip-sand" title="Asynchronous message consultation">${icon('chat')}Messages</span>` : `<span class="chip chip-sky" title="Video call">${icon('video')}Video</span>`;
+const TIPO_CHIP = { 'Lab test': 'chip-sky', 'Report': 'chip-accent', 'Imaging': 'chip-rose', 'Follow-up': 'chip-sand' };
+const TAG_CHIP = { 'Follow-up': 'chip-accent', 'Progress': 'chip-accent', 'Treatment': 'chip-sky', 'Result': 'chip-rose', 'Admin': '' };
+const realAllergies = p => p.alergias.filter(a => !/no known allergies/i.test(a));
+const firstName = p => p.nombre.split(' ')[0];
+
+function hl(text) {
+  const q = S.query.trim();
+  if (q.length < 2) return esc(text);
+  const nq = norm(q), nt = norm(text);
+  let out = '', i = 0, idx;
+  while ((idx = nt.indexOf(nq, i)) !== -1) {
+    out += esc(text.slice(i, idx)) + '<mark>' + esc(text.slice(idx, idx + nq.length)) + '</mark>';
+    i = idx + nq.length;
+  }
+  return out + esc(text.slice(i));
+}
+const matches = (...fields) => { const q = norm(S.query.trim()); return q.length < 2 || fields.some(f => norm(f).includes(q)); };
+
+const apptsOn = date => S.appts.filter(a => a.date === date).sort((a, b) => toMin(a.time) - toMin(b.time));
+function visibleAppts() {
+  return apptsOn(S.day).filter(a => {
+    if (S.franja === 'manana' && toMin(a.time) >= 14 * 60) return false;
+    if (S.franja === 'tarde' && toMin(a.time) < 14 * 60) return false;
+    return matches(P[a.pid].nombre, a.motivo, a.time);
+  });
+}
+
+/* ================== Dashboard: render ================== */
+function renderHeader() {
+  const h = new Date().getHours();
+  const greet = h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
+  $('#greeting').innerHTML = `${greet}, <em>Dr Nieves</em>`;
+  const list = apptsOn(S.day);
+  const left = list.filter(a => a.estado !== 'atendido').length;
+  $('#subline').textContent = `${cap(fLong.format(fromIso(S.day)))} · ${plural(list.length, 'appointment')} booked, ${left} still to see`;
+  $('#daySel').innerHTML = W.slice(0, 6).map(d => `<option value="${d}" ${d === S.day ? 'selected' : ''}>${d === TODAY ? 'Today · ' : d === TOMORROW ? 'Tomorrow · ' : ''}${cap(fLong.format(fromIso(d)))} (${apptsOn(d).length})</option>`).join('');
+  $$('#franjaSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === S.franja)));
+}
+
+let lastKpi = {};
+function renderKPIs() {
+  const list = apptsOn(S.day);
+  const vid = list.filter(a => a.modo === 'video').length;
+  const sala = list.filter(a => a.estado === 'sala').sort((a, b) => toMin(a.time) - toMin(b.time));
+  const pend = S.tasks.filter(t => !t.done);
+  const toShare = pend.filter(t => t.estado === 'recibida').length;
+  const att = list.filter(a => a.estado === 'atendido' && a.dur);
+  const avg = att.length ? Math.round(att.reduce((s, a) => s + a.dur, 0) / att.length) : null;
+  const price = a => TIPOS[a.tipo].precio;
+  const total = list.reduce((s, a) => s + price(a), 0);
+  const paid = list.filter(a => a.cobro === 'tarjeta' || a.cobro === 'bizum').reduce((s, a) => s + price(a), 0);
+  const ins = list.filter(a => a.cobro === 'aseguradora').reduce((s, a) => s + price(a), 0);
+  const unpaid = list.filter(a => a.cobro === 'pendiente' && a.estado === 'atendido').reduce((s, a) => s + price(a), 0);
+  const k = { citas: list.length, sala: sala.length, pend: pend.length, avg: avg ?? '—', caja: paid };
+  const card = (key, ico, cls, title, val, unit, sub, extra = '') => `
+    <article class="card kpi">
+      <div class="kpi-top"><span>${title}</span><span class="kpi-ico ${cls}">${icon(ico)}</span></div>
+      <div class="kpi-val ${lastKpi[key] !== undefined && lastKpi[key] !== k[key] ? 'bump' : ''}">${val}${unit ? `<small>${unit}</small>` : ''}</div>
+      <div class="kpi-sub">${sub}</div>${extra}
+    </article>`;
+  $('#kpis').innerHTML =
+    card('citas', 'calendar', 'a', 'Appointments', k.citas, '', `${vid} by video · ${list.length - vid} by message`) +
+    card('sala', 'video', 's', 'Waiting room', k.sala, '', sala[0] ? `Next: ${esc(firstName(P[sala[0].pid]))} · ${sala[0].time} · ${sala[0].modo === 'chat' ? 'message' : 'online'}` : 'Nobody waiting') +
+    card('pend', 'flask', 'd', 'Tests &amp; reports', k.pend, '', toShare ? `<span class="prio-alta">${plural(toShare, 'result')} to share</span>` : 'Nothing waiting to be shared') +
+    card('avg', 'clock', 'r', 'Average time', k.avg, avg ? 'min' : '', avg ? `${att.length} seen · target 20 min` : 'No consultations closed yet',
+      `<div class="bar" role="img" aria-label="Average time against the 20-minute target"><span style="width:${avg ? Math.min(100, avg / 20 * 100) : 0}%"></span></div>`) +
+    card('caja', 'euro', 'n', 'Today’s takings', eur(paid), '', `${unpaid ? `<span class="prio-alta">${eur(unpaid)} unpaid</span> · ` : ''}${eur(ins)} insurer · expected ${eur(total)}`,
+      `<div class="bar" role="img" aria-label="Collected ${paid} euros and insurer ${ins} euros of ${total} euros expected"><span style="width:${total ? paid / total * 100 : 0}%"></span><span class="sky" style="width:${total ? ins / total * 100 : 0}%"></span></div>`);
+  lastKpi = k;
+}
+
+function payBtn(a) {
+  const pr = TIPOS[a.tipo].precio;
+  return `<button class="pay ${a.cobro}" type="button" data-action="pay-menu" data-id="${a.id}" aria-haspopup="menu" aria-label="Payment: ${pr} euros, ${PAY[a.cobro]}. Change" title="${PAY[a.cobro]}"><span class="dot"></span><b>${eur(pr)}</b>${PAY_SHORT[a.cobro]}</button>`;
+}
+
+function renderAgenda() {
+  const all = apptsOn(S.day);
+  const rows = visibleAppts();
+  const done = all.filter(a => a.estado === 'atendido').length;
+  $('#agendaTitle').textContent = S.day === TODAY ? 'Today’s schedule' : 'Schedule · ' + dayLabel(S.day);
+  const fr = { todas: 'All day', manana: 'Morning (9:00–14:00)', tarde: 'Afternoon (16:00–19:30)' }[S.franja];
+  $('#agendaSub').textContent = `${fr} · ${plural(rows.length, 'appointment')}${S.query.trim().length > 1 ? ` matching “${S.query.trim()}”` : ''}`;
+  $('#agendaProgress').innerHTML = `<span>${done} of ${all.length} seen</span><div class="bar" role="progressbar" aria-label="Schedule progress" aria-valuemin="0" aria-valuemax="${all.length}" aria-valuenow="${done}"><span style="width:${all.length ? done / all.length * 100 : 0}%"></span></div>`;
+  if (!rows.length) {
+    $('#agendaWrap').innerHTML = `<div class="empty"><h3>No appointments to show</h3><p>${S.query.trim().length > 1 ? 'Try another search term or change the time of day.' : 'There are no appointments in this period. You can create a new one.'}</p><p style="margin-top:14px"><button class="btn btn-primary btn-sm" type="button" data-action="new-appt">${icon('plus')}New appointment</button></p></div>`;
+    return;
+  }
+  $('#agendaWrap').innerHTML = `<table class="agenda">
+    <caption class="sr-only">Appointments on ${esc(fLong.format(fromIso(S.day)))}</caption>
+    <thead><tr><th scope="col">Time</th><th scope="col">Patient</th><th scope="col">Reason</th><th scope="col">Format</th><th scope="col">Payment</th><th scope="col">Status</th></tr></thead>
+    <tbody>${rows.map(a => {
+      const p = P[a.pid]; const next = ESTADOS[(ESTADOS.indexOf(a.estado) + 1) % 4];
+      return `<tr class="is-${a.estado}" data-row="${a.id}">
+        <td class="t-time dim">${a.time}<small>${a.dur ? a.dur + ' min' : TIPOS[a.tipo].min + ' min'}</small></td>
+        <td class="dim"><button class="pt" type="button" data-action="open-patient" data-pid="${p.id}" aria-label="Open ${esc(p.nombre)}’s record">${avatar(p)}<span><b>${hl(p.nombre)}${a.web ? '<span class="web-tag">Web</span>' : ''}</b><small>${p.edad != null ? p.edad + ' y · ' : ''}${p.ciudad ? esc(p.ciudad) : esc(p.nhc)}${realAllergies(p).length ? ' · <span style="color:var(--rose)">allergy</span>' : ''}</small></span></button></td>
+        <td class="c-reason reason dim">${hl(a.motivo)}<small>${TIPOS[a.tipo].label}</small></td>
+        <td class="c-mode dim">${modeChip(a.modo)}</td>
+        <td class="c-pay">${payBtn(a)}</td>
+        <td class="c-status"><div class="st-cell"><button class="status st-${a.estado}" type="button" data-action="cycle-status" data-id="${a.id}" aria-label="${esc(p.nombre)}: ${estLabel(a)}. Click to change to ${estLabel(a, next)}" title="Change to “${estLabel(a, next)}”"><span class="dot"></span>${estLabel(a)}${icon('next')}</button>${a.estado === 'consulta' ? `<button class="open-c" type="button" data-action="open-consult" data-id="${a.id}" aria-label="Open ${esc(p.nombre)}’s active consultation" title="Open active consultation">${icon('steth')}</button>` : ''}</div></td>
+      </tr>`;
+    }).join('')}</tbody></table>`;
+  if (S.flash) {
+    const r = $(`[data-row="${S.flash}"]`);
+    if (r) { r.classList.add('flash'); r.scrollIntoView({ block: 'center', behavior: reduceMotion() ? 'auto' : 'smooth' }); }
+    S.flash = null;
+  }
+}
+
+function renderNext() {
+  const list = apptsOn(S.day);
+  const inC = list.find(a => a.estado === 'consulta');
+  const nx = list.find(a => a.estado === 'sala') || list.find(a => a.estado === 'pendiente');
+  const box = $('#nextCard');
+  if (!inC && !nx) {
+    box.innerHTML = `<span class="label">Next patient</span><div class="next-p"><div><h3>All done</h3><p>No patients left to see on this day.</p></div></div>`;
+    return;
+  }
+  let html = '';
+  if (inC) {
+    const pc = P[inC.pid];
+    html += `<div class="in-c"><div><span class="label" style="display:flex;align-items:center;gap:6px;color:var(--accent-strong)"><span class="dot pulse"></span>In consultation now</span><b>${esc(pc.nombre)}</b><small>${esc(inC.motivo)} · <span data-elapsed="${inC.id}">${elapsedLabel(inC)}</span></small></div>
+      <button class="btn btn-primary btn-sm" type="button" data-action="open-consult" data-id="${inC.id}">${icon('steth')}Open consultation</button></div>`;
+  }
+  if (nx) {
+    const p = P[nx.pid];
+    html += `<span class="label">Next patient · ${nx.time}</span>
+    <div class="next-p">${avatar(p, 'lg')}<div><h3>${esc(p.nombre)}</h3><p>${esc(nx.motivo)} · ${nx.modo === 'chat' ? (nx.estado === 'sala' ? 'message received, ready to reply' : 'hasn’t sent their question yet') : (nx.estado === 'sala' ? 'online in the waiting room' : 'not connected yet')}</p></div></div>
+    <div class="row">
+      ${nx.estado === 'sala'
+        ? `<button class="btn ${inC ? '' : 'btn-primary'} btn-sm" type="button" data-action="start-consult" data-id="${nx.id}">${icon(nx.modo === 'chat' ? 'chat' : 'video')}${nx.modo === 'chat' ? 'Reply to message' : 'Start video call'}</button>`
+        : `<button class="btn btn-sm" type="button" data-action="set-status" data-id="${nx.id}" data-v="sala">${icon(nx.modo === 'chat' ? 'chat' : 'video')}${nx.modo === 'chat' ? 'Mark message received' : 'Mark as online'}</button>`}
+      <button class="btn btn-sm btn-ghost" type="button" data-action="open-patient" data-pid="${p.id}">${icon('user')}View record</button>
+    </div>`;
+  }
+  box.innerHTML = html;
+}
+function elapsedLabel(a) {
+  if (!a.startAt) return 'just started';
+  const m = Math.floor((Date.now() - a.startAt) / 60000);
+  return m < 1 ? 'under 1 min' : `${m} min in progress`;
+}
+
+function testButton(t) {
+  const idx = TFLOW.indexOf(t.estado); const nx = TFLOW[idx + 1];
+  return `<button class="tstate ts-${t.estado}" type="button" data-action="test-next" data-id="${t.id}" ${nx ? '' : 'disabled'} aria-label="Test status: ${TLBL[t.estado]}${nx ? `. Click to mark as ${TLBL[nx]}` : ''}" ${nx ? `title="Mark as “${TLBL[nx]}”"` : ''}><span class="steps" aria-hidden="true">${TFLOW.map((s, i) => `<i class="${i <= idx ? 'on' : ''}"></i>`).join('')}</span>${TLBL[t.estado]}${nx ? icon('next') : icon('check')}</button>`;
+}
+function renderTasks() {
+  const pend = S.tasks.filter(t => !t.done), done = S.tasks.filter(t => t.done);
+  const tabs = [['pendientes', 'To do', pend.length], ['completadas', 'Done', done.length], ['todas', 'All', S.tasks.length]];
+  $('#taskTabs').innerHTML = tabs.map(([v, l, n]) => `<button class="tab" role="tab" type="button" data-action="task-filter" data-v="${v}" aria-selected="${S.taskFilter === v}">${l}<span class="n">${n}</span></button>`).join('');
+  let list = S.taskFilter === 'pendientes' ? pend : S.taskFilter === 'completadas' ? done : S.tasks.slice();
+  const order = { alta: 0, media: 1, baja: 2 };
+  const stOrder = t => t.estado === 'recibida' ? 0 : t.estado === 'solicitada' ? 1 : 2;
+  list = list.filter(t => matches(t.texto, P[t.pid].nombre, t.tipo)).sort((a, b) => (a.done - b.done) || (stOrder(a) - stOrder(b)) || a.due.localeCompare(b.due) || (order[a.prio] - order[b.prio]));
+  $('#tasks').innerHTML = list.length ? list.map(t => {
+    const p = P[t.pid]; const test = isTest(t);
+    const meta = t.done ? (test ? 'Shared' : 'Done') : test ? (t.estado === 'recibida' ? 'Result ready · share it' : 'Result expected ' + (t.due <= TODAY ? 'today' : fShort.format(fromIso(t.due)))) : dueLabel(t.due);
+    return `<li class="task ${t.done ? 'done' : ''}">
+      ${test ? `<span class="t-ico ${t.tipo === 'Imaging' ? 'bio' : ''}" aria-hidden="true">${icon(t.tipo === 'Imaging' ? 'xray' : 'flask')}</span>` : `<input type="checkbox" class="check" id="chk-${t.id}" data-task="${t.id}" ${t.done ? 'checked' : ''}>`}
+      <div>
+        ${test ? `<span class="task-t">${hl(t.texto)}</span>` : `<label class="task-t" for="chk-${t.id}">${hl(t.texto)}</label>`}
+        <div class="task-m">
+          <span class="chip ${TIPO_CHIP[t.tipo] || ''}">${esc(t.tipo)}</span>
+          <button class="link" type="button" data-action="open-patient" data-pid="${p.id}">${hl(p.nombre)}</button>
+          <span>·</span><span class="${!t.done && (t.prio === 'alta' || t.estado === 'recibida') ? 'prio-alta' : ''}">${meta}</span>
+        </div>
+        ${test ? testButton(t) : ''}
+      </div></li>`;
+  }).join('') : `<li class="empty" style="padding:24px">${S.taskFilter === 'completadas' ? 'No tasks completed yet.' : 'All caught up. Nothing to do.'}</li>`;
+}
+
+function renderNotes() {
+  const list = S.notes.filter(n => matches(n.text, P[n.pid].nombre, n.tag)).sort((a, b) => b.at - a.at).slice(0, 5);
+  $('#notes').innerHTML = list.length ? list.map(n => `<li class="note ${S.freshNote === n.id ? 'fresh' : ''}">
+    <div class="note-h"><button class="link" type="button" data-action="open-patient" data-pid="${n.pid}">${hl(P[n.pid].nombre)}</button><span>${whenLabel(n.at)}</span></div>
+    <p>${hl(n.text)}</p>
+    <div class="task-m"><span class="chip ${TAG_CHIP[n.tag] || ''}">${esc(n.tag)}</span></div></li>`).join('')
+    : `<li class="empty" style="padding:24px">No matching notes.</li>`;
+  S.freshNote = null;
+}
+
+function renderSearch() {
+  const q = S.query.trim(); const box = $('#results'); const input = $('#q');
+  if (q.length < 2 || (document.activeElement !== input && !box.contains(document.activeElement))) { box.hidden = true; input.setAttribute('aria-expanded', 'false'); return; }
+  const nq = norm(q);
+  const pts = Object.values(P).filter(p => norm(p.nombre).includes(nq) || norm(p.nhc).includes(nq) || norm(p.antecedentes).includes(nq)).slice(0, 4);
+  const cts = S.appts.filter(a => norm(P[a.pid].nombre).includes(nq) || norm(a.motivo).includes(nq)).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)).slice(0, 5);
+  const nts = S.notes.filter(n => norm(n.text).includes(nq) || norm(P[n.pid].nombre).includes(nq)).sort((a, b) => b.at - a.at).slice(0, 3);
+  let html = '';
+  if (pts.length) html += `<h4>Patients</h4>` + pts.map(p => `<button class="res" type="button" data-action="open-patient" data-pid="${p.id}">${avatar(p)}<span><b>${hl(p.nombre)}</b><small>${p.edad != null ? p.edad + ' years · ' : ''}${esc(p.nhc)}</small></span></button>`).join('');
+  if (cts.length) html += `<h4>Appointments</h4>` + cts.map(a => `<button class="res" type="button" data-action="goto-appt" data-id="${a.id}"><span class="t">${a.time}</span><span><b>${hl(P[a.pid].nombre)}</b><small>${dayLabel(a.date, false)} · ${hl(a.motivo)}</small></span></button>`).join('');
+  if (nts.length) html += `<h4>Notes</h4>` + nts.map(n => `<button class="res" type="button" data-action="open-patient" data-pid="${n.pid}"><span class="t">${icon('note')}</span><span><b>${hl(P[n.pid].nombre)}</b><small>${hl(n.text)}</small></span></button>`).join('');
+  box.innerHTML = html || `<div class="res-empty">No results for “${esc(q)}”</div>`;
+  box.hidden = false; input.setAttribute('aria-expanded', 'true');
+}
+
+/* ================== Patient record (drawer) ================== */
+function sparkline(list) {
+  const vals = list.map(h => h.valor).filter(v => v != null);
+  if (vals.length < 2) return '';
+  const min = Math.min(...vals), max = Math.max(...vals), w = 300, h = 34, pad = 5;
+  const pts = vals.map((v, i) => [pad + i * (w - pad * 2) / (vals.length - 1), max === min ? h / 2 : h - pad - (v - min) / (max - min) * (h - pad * 2)]);
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts.map(p => p.join(',')).join(' ')}"/>${pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="3"/>`).join('')}</svg>`;
+}
+function cmpHTML(p) {
+  if (!p.hallazgos.length) return '<p class="hint">No readings recorded yet. Add them from the active consultation view.</p>';
+  const by = {};
+  p.hallazgos.forEach(h => (by[h.zona] = by[h.zona] || []).push(h));
+  return Object.entries(by).map(([zona, list]) => {
+    list = list.slice().sort((a, b) => a.date.localeCompare(b.date));
+    const first = list[0], last = list[list.length - 1];
+    const total = list.length > 1 && first.valor != null && last.valor != null ? last.valor - first.valor : null;
+    return `<div class="cmp"><h4>${esc(zona)}<span>${plural(list.length, 'reading')}${total != null && total !== 0 ? ` · ${total > 0 ? '+' : '−'}${num(Math.abs(total))} ${esc(last.unidad)} since first` : ''}</span></h4>
+      ${sparkline(list)}
+      <table><thead><tr><th>Date</th><th>Value</th><th>Change</th><th>Finding</th></tr></thead><tbody>${list.map((h, i) => {
+        const prev = list[i - 1]; const d = prev && h.valor != null && prev.valor != null ? h.valor - prev.valor : null;
+        const dHtml = d == null ? '—' : Math.abs(d) < 0.05 ? 'No change' : `<span class="${d > 0 ? 'delta-up' : 'delta-down'}">${d > 0 ? '↑ +' : '↓ −'}${num(Math.abs(d))}</span>`;
+        return `<tr><td class="num">${fShort.format(fromIso(h.date))} ${fromIso(h.date).getFullYear().toString().slice(2)}</td><td class="num">${h.valor != null ? num(h.valor) + ' ' + esc(h.unidad) : '—'}</td><td class="num">${dHtml}</td><td>${esc(h.texto)}</td></tr>`;
+      }).join('')}</tbody></table></div>`;
+  }).join('');
+}
+function renderDrawer() {
+  const p = P[S.openPid]; if (!p) return;
+  const citas = S.appts.filter(a => a.pid === p.id && a.date >= TODAY).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+  const activa = citas.find(a => a.estado === 'consulta');
+  const tareas = S.tasks.filter(t => t.pid === p.id).sort((a, b) => a.done - b.done);
+  const notas = S.notes.filter(n => n.pid === p.id).sort((a, b) => b.at - a.at);
+  const docs = S.docs.filter(d => d.pid === p.id).sort((a, b) => b.date - a.date);
+  const revs = p.revisiones.slice().sort((a, b) => a.date.localeCompare(b.date));
+  const alg = realAllergies(p);
+  const tab = S.drawerTab;
+  const tabs = [['resumen', 'Clinical summary'], ['evolucion', 'Progress'], ['docs', `Plans &amp; reports · ${docs.length}`]];
+
+  let body = '';
+  if (tab === 'resumen') {
+    body = `
+      <section class="d-sec"><h3>Allergies</h3>
+        <div class="allergy ${alg.length ? '' : 'none'}">${icon('alert')}<div>${alg.length ? `<b>${alg.map(esc).join(' · ')}</b><small style="color:var(--text)">Check before prescribing any treatment.</small>` : '<b>No known allergies</b>'}</div></div>
+      </section>
+      <section class="d-sec"><h3>Current medication <span>${p.medicacion.length}</span></h3>
+        ${p.medicacion.length ? `<ul class="meds">${p.medicacion.map(m => `<li>${icon('pill')}${esc(m)}</li>`).join('')}</ul>` : '<p class="hint">No current medication recorded.</p>'}
+      </section>
+      <section class="d-sec"><h3>Medical history</h3><p style="font-size:14px">${esc(p.antecedentes)}</p></section>
+      <section class="d-sec"><h3>Tests &amp; requests <button class="btn btn-sm" type="button" data-action="d-req-toggle" aria-expanded="${S.drawerReq}">${icon('plus')}Request test</button></h3>
+        ${S.drawerReq ? `<form class="d-form" id="dReqForm" novalidate>
+          <div class="two">
+            <div class="field"><label for="dReqTipo">Type</label><select class="select" id="dReqTipo"><option>Lab test</option><option>Imaging</option></select></div>
+            <div class="field"><label for="dReqPrio">Priority</label><select class="select" id="dReqPrio"><option value="media">Medium</option><option value="alta">High</option><option value="baja">Low</option></select></div>
+          </div>
+          <div class="field"><label for="dReqDesc">Description</label><input class="input" id="dReqDesc" list="reqList" placeholder="e.g. Full blood count and basic biochemistry" maxlength="100">
+            <datalist id="reqList"><option>Full blood count and basic biochemistry</option><option>Lipid profile and liver function</option><option>HbA1c and kidney function</option><option>TSH and free T4</option><option>Urinalysis and urine culture</option><option>Chest X-ray</option><option>Abdominal ultrasound</option><option>ECG</option></datalist></div>
+          <div class="row"><button class="btn btn-sm btn-ghost" type="button" data-action="d-req-toggle">Cancel</button><button class="btn btn-sm btn-primary" type="submit">${icon('flask')}Request</button></div>
+        </form>` : ''}
+        ${tareas.length ? `<ul class="d-list">${tareas.map(t => `<li class="d-item"><div><b>${esc(t.texto)}</b><small>${esc(t.tipo)} · ${t.done ? 'Done' : dueLabel(t.due)}</small></div>${isTest(t) ? testButton(t) : `<span class="chip ${TIPO_CHIP[t.tipo] || ''}">${t.done ? 'Done' : esc(t.tipo)}</span>`}</li>`).join('')}</ul>` : '<p class="hint">No tests or tasks.</p>'}
+      </section>
+      <section class="d-sec"><h3>Upcoming appointments</h3>
+        ${citas.length ? `<ul class="d-list">${citas.map(a => `<li class="d-item"><div><b>${dayLabel(a.date)} · ${a.time}</b><small>${esc(a.motivo)} · ${MODO[a.modo]}</small></div><span class="status st-${a.estado}" style="pointer-events:none"><span class="dot"></span>${estLabel(a)}</span></li>`).join('')}</ul>` : '<p class="hint">No appointments booked.</p>'}
+      </section>
+      <section class="d-sec"><h3>Planned check-ups</h3>
+        ${revs.length ? `<ul class="d-list">${revs.map(r => `<li class="d-item"><div><b>${esc(r.texto)}</b><small>${fFull.format(fromIso(r.date))}</small></div>${icon('calendar')}</li>`).join('')}</ul>` : '<p class="hint">No check-ups planned.</p>'}
+      </section>`;
+  } else if (tab === 'evolucion') {
+    body = `
+      <section class="d-sec"><h3>Readings &amp; blood tests</h3>${cmpHTML(p)}</section>
+      <section class="d-sec"><h3>Clinical progress <span>${notas.length}</span></h3>
+        <form class="d-form" id="dNoteForm">
+          <label class="sr-only" for="dNote">New progress note for ${esc(p.nombre)}</label>
+          <textarea class="textarea" id="dNote" placeholder="Add a progress or follow-up note…" maxlength="400"></textarea>
+          <div class="row"><button class="btn btn-sm btn-primary" type="submit">${icon('check')}Save note</button></div>
+        </form>
+        ${notas.length ? `<ul class="timeline">${notas.map(n => `<li><div class="when">${whenLabel(n.at)}<span class="chip ${TAG_CHIP[n.tag] || ''}" style="height:20px;font-size:11px">${esc(n.tag)}</span></div><p>${esc(n.text)}</p></li>`).join('')}</ul>` : '<p class="hint">No notes yet.</p>'}
+      </section>`;
+  } else {
+    body = `<section class="d-sec"><h3>Issued documents</h3>
+      ${docs.length ? `<ul class="docs">${docs.map(d => `<li><span class="dic">${icon('file')}</span><div><b>${esc(d.tipo)}</b><small>${d.num} · ${fFull.format(d.date)}</small><small>${d.items.length ? plural(d.items.length, 'treatment line') : 'Clinical report'}${d.revision ? ' · check-up ' + fShort.format(fromIso(d.revision.date)) : ''}</small></div><button class="btn btn-sm" type="button" data-action="open-doc" data-id="${d.id}" aria-label="View ${esc(d.tipo)} ${d.num}">${icon('eye')}View</button></li>`).join('')}</ul>` : '<p class="hint">No plans or reports issued yet. They are generated when you finish an active consultation.</p>'}
+    </section>`;
+  }
+
+  $('#drawerIn').innerHTML = `
+    <div class="drawer-head">
+      <div class="top">
+        <div style="display:flex;gap:14px;align-items:center">${avatar(p, 'lg')}<div><h2 id="drawerName">${esc(p.nombre)}</h2><p class="meta">${p.edad != null ? p.edad + ' years · ' : ''}${p.ciudad ? esc(p.ciudad) + ' · ' : ''}MRN ${esc(p.nhc)}</p></div></div>
+        <button class="btn icon-btn btn-ghost" type="button" data-action="close-dialog" aria-label="Close record">${icon('x')}</button>
+      </div>
+      <div class="chips">
+        ${p.etiqueta ? `<span class="chip chip-accent">${esc(p.etiqueta)}</span>` : ''}
+        ${alg.map(a => `<span class="chip chip-rose">${icon('alert')}${esc(a)}</span>`).join('')}
+        ${p.medicacion.length ? `<span class="chip chip-sand">${icon('pill')}${plural(p.medicacion.length, 'current medicine')}</span>` : ''}
+      </div>
+      <div class="acts">
+        ${activa ? `<button class="btn btn-sm btn-primary" type="button" data-action="open-consult" data-id="${activa.id}">${icon('steth')}Active consultation</button>` : ''}
+        <button class="btn btn-sm ${activa ? '' : 'btn-primary'}" type="button" data-action="new-appt" data-pid="${p.id}">${icon('calendar')}New appointment</button>
+        <button class="btn btn-sm" type="button" data-action="d-req-open">${icon('flask')}Request test</button>
+        <button class="btn btn-sm" type="button" data-action="focus-dnote">${icon('note')}Add note</button>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Record sections">
+        ${tabs.map(([v, l]) => `<button class="tab" role="tab" type="button" id="dtab-${v}" data-action="d-tab" data-v="${v}" aria-selected="${tab === v}" aria-controls="dpanel">${l}</button>`).join('')}
+      </div>
+    </div>
+    <div class="drawer-body" id="dpanel" role="tabpanel" aria-labelledby="dtab-${tab}">${body}</div>`;
+}
+
+function renderPanel() {
+  renderHeader(); renderKPIs(); renderAgenda(); renderNext(); renderTasks(); renderNotes();
+  if (S.openPid && $('#drawer').open) {
+    const sc = $('#dpanel') ? $('#dpanel').scrollTop : 0;
+    renderDrawer(); if ($('#dpanel')) $('#dpanel').scrollTop = sc;
+  }
+}
+
+/* ================== Dashboard actions ================== */
+function setStatus(id, v, announce = true) {
+  const a = S.appts.find(x => x.id === id); if (!a) return;
+  const prev = a.estado, prevDur = a.dur, prevStart = a.startAt; a.estado = v;
+  if (v === 'consulta' && !a.startAt) a.startAt = Date.now();
+  if (v === 'atendido' && !a.dur) a.dur = a.startAt ? Math.max(1, Math.round((Date.now() - a.startAt) / 60000)) : 12 + Math.round(Math.random() * 16);
+  if (v === 'pendiente' || v === 'sala') { a.dur = null; a.startAt = null; }
+  renderPanel();
+  if (!announce) return;
+  if (v === 'consulta') toast(`<b>${esc(P[a.pid].nombre)}</b> · In consultation`, { icon: 'steth', action: 'Open consultation', onAction: () => openConsult(id) });
+  else toast(`<b>${esc(P[a.pid].nombre)}</b> · ${estLabel(a, v)}`, { icon: v === 'sala' ? (a.modo === 'chat' ? 'chat' : 'video') : v === 'atendido' ? 'check' : 'next', action: 'Undo', onAction: () => { a.estado = prev; a.dur = prevDur; a.startAt = prevStart; renderPanel(); } });
+}
+
+function enterApp(opts = {}) {
+  S.view = 'app';
+  $('#landing').hidden = true; $('#app').hidden = false;
+  $('#skipLink').setAttribute('href', '#main-app');
+  if (opts.day) S.day = opts.day;
+  if (opts.flash) S.flash = opts.flash;
+  window.scrollTo(0, 0);
+  renderPanel();
+  if (!opts.flash) $('#main-app').focus({ preventScroll: true });
+  if (opts.welcome) toast(`Demo access · fictional data. Demo by ${esc(CFG.name)}. Tip: press / to search.`, { icon: 'leaf' });
+}
+function goLanding() {
+  S.view = 'landing';
+  $('#app').hidden = true; $('#landing').hidden = false;
+  $('#skipLink').setAttribute('href', '#main-landing');
+  window.scrollTo(0, 0); renderBooking();
+  $('#main-landing').focus({ preventScroll: true });
+}
+
+/* --- Payments --- */
+let payReturn = null;
+function openPayMenu(btn) {
+  const a = S.appts.find(x => x.id === btn.dataset.id); if (!a) return;
+  const m = $('#payMenu'); payReturn = btn;
+  m.innerHTML = `<p class="menu-h"><b style="color:var(--text)">${esc(P[a.pid].nombre)}</b><br>${TIPOS[a.tipo].label} · ${eur(TIPOS[a.tipo].precio)}</p>` +
+    Object.keys(PAY).map(k => `<button type="button" role="menuitemradio" aria-checked="${a.cobro === k}" data-action="pay-set" data-id="${a.id}" data-v="${k}">${icon(PAY_ICON[k])}${PAY[k]}</button>`).join('');
+  m.hidden = false;
+  const r = btn.getBoundingClientRect();
+  const left = Math.max(12, Math.min(r.left, window.innerWidth - m.offsetWidth - 12));
+  let top = r.bottom + 6; if (top + m.offsetHeight > window.innerHeight - 12) top = r.top - m.offsetHeight - 6;
+  m.style.left = left + 'px'; m.style.top = Math.max(12, top) + 'px';
+  (m.querySelector('[aria-checked="true"]') || m.querySelector('button')).focus();
+}
+function closePayMenu(focusBack = true) {
+  const m = $('#payMenu'); if (m.hidden) return;
+  m.hidden = true;
+  if (focusBack && payReturn && payReturn.isConnected) payReturn.focus();
+}
+function setPay(id, v) {
+  const a = S.appts.find(x => x.id === id); const prev = a.cobro; a.cobro = v;
+  closePayMenu(false); renderPanel();
+  const b = $(`[data-action="pay-menu"][data-id="${id}"]`); b && b.focus();
+  toast(`${esc(firstName(P[a.pid]))} · ${PAY[v]} · ${eur(TIPOS[a.tipo].precio)}`, { icon: PAY_ICON[v], action: 'Undo', onAction: () => { a.cobro = prev; renderPanel(); } });
+}
+$('#payMenu').addEventListener('keydown', e => {
+  const items = $$('#payMenu button'); const i = items.indexOf(document.activeElement);
+  if (e.key === 'ArrowDown') { e.preventDefault(); (items[i + 1] || items[0]).focus(); }
+  if (e.key === 'ArrowUp') { e.preventDefault(); (items[i - 1] || items[items.length - 1]).focus(); }
+  if (e.key === 'Escape' || e.key === 'Tab') { e.preventDefault(); closePayMenu(); }
+});
+window.addEventListener('scroll', () => closePayMenu(false), { passive: true });
+window.addEventListener('resize', () => closePayMenu(false));
+
+/* --- Tests: Requested → Received → Shared --- */
+function testNext(id) {
+  const t = S.tasks.find(x => x.id === id); const i = TFLOW.indexOf(t.estado); if (i < 0 || i >= 2) return;
+  const prev = t.estado; t.estado = TFLOW[i + 1]; t.done = t.estado === 'comunicada';
+  let noteId = null;
+  if (t.estado === 'recibida') { const n = addNote(t.pid, `Result received: ${t.texto}. Still to be shared with the patient.`, 'Result'); noteId = n.id; }
+  if (t.estado === 'comunicada') { const n = addNote(t.pid, `Result shared with the patient: ${t.texto}.`, 'Result'); noteId = n.id; }
+  renderPanel();
+  const b = $(`[data-action="test-next"][data-id="${id}"]`); b && !b.disabled && b.focus();
+  toast(`${esc(t.texto)} · <b>${TLBL[t.estado]}</b>`, { icon: t.estado === 'comunicada' ? 'check' : 'flask', action: 'Undo', onAction: () => {
+    t.estado = prev; t.done = false; S.notes = S.notes.filter(n => n.id !== noteId); renderPanel();
+  } });
+}
+
+/* --- Dialog: new appointment --- */
+let apptMode = 'video';
+function fillTimes() {
+  const d = $('#aDate').value; const free = panelFree(d);
+  $('#aTime').innerHTML = free.length ? free.map(t => `<option>${t}</option>`).join('') : '<option value="">No free slots</option>';
+}
+function openApptModal(pid) {
+  const f = $('#apptForm'); f.reset(); $('#apptErr').textContent = '';
+  $('#patientList').innerHTML = Object.values(P).map(p => `<option value="${esc(p.nombre)}">`).join('');
+  $('#aName').value = pid ? P[pid].nombre : '';
+  const hasFree = d => panelFree(d).length > 0;
+  const defDay = hasFree(S.day) ? S.day : (W.slice(0, 6).find(hasFree) || S.day);
+  $('#aDate').innerHTML = W.slice(0, 6).map(d => `<option value="${d}" ${d === defDay ? 'selected' : ''}>${dayLabel(d)}${d === TODAY || d === TOMORROW ? ' · ' + fShort.format(fromIso(d)) : ''}</option>`).join('');
+  fillTimes(); setApptMode('video'); updateNameHint();
+  $('#apptModal').showModal();
+  setTimeout(() => { if ($('#apptModal').open) (pid ? $('#aReason') : $('#aName')).focus(); }, 30);
+}
+function setApptMode(m) { apptMode = m; $$('#aMode button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === m))); }
+const findPatient = name => Object.values(P).find(p => norm(p.nombre) === norm(name.trim()));
+const titleName = name => name.replace(/\s+/g, ' ').trim().split(' ').map(cap).join(' ');
+function updateNameHint() {
+  const v = $('#aName').value.trim(); const p = v && findPatient(v);
+  $('#aNameHint').textContent = !v ? 'If they’re not on file, a new record will be created.' : p ? `Existing patient · ${p.nhc}${realAllergies(p).length ? ' · allergy: ' + realAllergies(p).join(', ') : ''}` : 'New patient: a record will be created when you save.';
+}
+$('#aName').addEventListener('input', updateNameHint);
+$('#aDate').addEventListener('change', fillTimes);
+$('#aMode').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setApptMode(b.dataset.mode); });
+$('#apptForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('#aName').value.trim(), date = $('#aDate').value, time = $('#aTime').value, motivo = $('#aReason').value.trim(), tipo = $('#aTipo').value;
+  const err = name.length < 3 ? 'Enter the patient’s name.' : !time ? 'No free slots left that day. Choose another.' : !motivo ? 'Enter the reason for the visit.' : '';
+  if (err) { $('#apptErr').textContent = err; (name.length < 3 ? $('#aName') : !time ? $('#aDate') : $('#aReason')).focus(); return; }
+  let p = findPatient(name); let isNew = false;
+  if (!p) { p = addPatient({ nombre: titleName(name), etiqueta: 'New patient' }); isNew = true; }
+  const modo = TIPOS[tipo].modos.includes(apptMode) ? apptMode : TIPOS[tipo].modos[0];
+  const a = { id: uid('a'), date, time, pid: p.id, motivo, tipo, modo, estado: 'pendiente', cobro: 'pendiente', dur: null, web: false, startAt: null };
+  S.appts.push(a);
+  if (isNew) S.notes.push({ id: uid('n'), pid: p.id, text: 'Record created from the dashboard when booking their first appointment.', tag: 'Admin', at: new Date() });
+  $('#apptModal').close();
+  S.day = W.slice(0, 6).includes(date) ? date : S.day; S.franja = 'todas'; S.flash = a.id;
+  renderPanel();
+  toast(`Appointment created: <b>${esc(p.nombre)}</b> · ${dayLabel(date)} at ${time}`, { icon: 'calendar' });
+});
+
+/* --- Dialog: quick note --- */
+function openNoteModal(pid) {
+  $('#noteForm').reset(); $('#noteErr').textContent = '';
+  const def = pid || S.openPid || (apptsOn(S.day).find(a => a.estado === 'consulta') || apptsOn(S.day).find(a => a.estado === 'sala') || {}).pid;
+  $('#nPid').innerHTML = Object.values(P).sort((a, b) => a.nombre.localeCompare(b.nombre, 'en')).map(p => `<option value="${p.id}" ${p.id === def ? 'selected' : ''}>${esc(p.nombre)}</option>`).join('');
+  $('#noteModal').showModal();
+  setTimeout(() => { if ($('#noteModal').open) $('#nText').focus(); }, 30);
+}
+function addNote(pid, text, tag) {
+  const n = { id: uid('n'), pid, text, tag, at: new Date() };
+  S.notes.push(n); S.freshNote = n.id; return n;
+}
+$('#noteForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const pid = $('#nPid').value, text = $('#nText').value.trim(), tag = $('#nTag').value;
+  if (text.length < 3) { $('#noteErr').textContent = 'Write the note before saving.'; $('#nText').focus(); return; }
+  addNote(pid, text, tag);
+  let extra = '';
+  if ($('#nTask').checked) { S.tasks.push({ id: uid('t'), texto: text.length > 70 ? text.slice(0, 67) + '…' : text, tipo: 'Follow-up', pid, due: iso(addDays(today, 2)), prio: 'media', estado: null, done: false }); extra = ' and task created'; }
+  $('#noteModal').close();
+  renderPanel();
+  toast(`Note saved to <b>${esc(P[pid].nombre)}</b>’s record${extra}`, { icon: 'note' });
+});
+
+/* --- Record: opening and forms --- */
+function openPatient(pid, tab) {
+  if (S.openPid !== pid) { S.drawerTab = 'resumen'; S.drawerReq = false; }
+  if (tab) S.drawerTab = tab;
+  S.openPid = pid; renderDrawer();
+  $('#results').hidden = true;
+  const d = $('#drawer'); if (!d.open) d.showModal();
+}
+$('#drawer').addEventListener('close', () => { S.openPid = null; S.drawerReq = false; });
+$('#drawer').addEventListener('submit', e => {
+  e.preventDefault();
+  const pid = S.openPid;
+  if (e.target.id === 'dNoteForm') {
+    const t = $('#dNote').value.trim(); if (t.length < 3) { $('#dNote').focus(); return; }
+    addNote(pid, t, 'Progress');
+    renderPanel(); toast(`Note added to <b>${esc(P[pid].nombre)}</b>`, { icon: 'note' });
+    setTimeout(() => $('#dNote') && $('#dNote').focus(), 0);
+  }
+  if (e.target.id === 'dReqForm') {
+    const desc = $('#dReqDesc').value.trim(), tipo = $('#dReqTipo').value, prio = $('#dReqPrio').value;
+    if (desc.length < 3) { $('#dReqDesc').setAttribute('aria-invalid', 'true'); $('#dReqDesc').focus(); return; }
+    S.tasks.push({ id: uid('t'), texto: desc, tipo, pid, due: iso(toWeekday(addDays(today, tipo === 'Imaging' ? 7 : 4))), prio, estado: 'solicitada', done: false });
+    addNote(pid, `${tipo} requested: ${desc}.`, 'Follow-up');
+    S.drawerReq = false; S.taskFilter = 'pendientes';
+    renderPanel(); toast(`${tipo} requested for <b>${esc(P[pid].nombre)}</b>`, { icon: 'flask' });
+  }
+});
+
+/* --- Tasks --- */
+function fillTaskPatients() {
+  $('#tPid').innerHTML = Object.values(P).sort((a, b) => a.nombre.localeCompare(b.nombre, 'en')).map(p => `<option value="${p.id}">${esc(p.nombre)}</option>`).join('');
+}
+function toggleAddTask(force) {
+  const f = $('#addTask'); const show = force ?? f.hidden;
+  f.hidden = !show;
+  $$('[data-action="toggle-add-task"][aria-controls]').forEach(b => b.setAttribute('aria-expanded', String(show)));
+  if (show) { fillTaskPatients(); $('#tText').value = ''; $('#tText').focus(); }
+}
+$('#addTask').addEventListener('submit', e => {
+  e.preventDefault();
+  const texto = $('#tText').value.trim();
+  if (texto.length < 3) { $('#tText').focus(); $('#tText').setAttribute('aria-invalid', 'true'); return; }
+  $('#tText').removeAttribute('aria-invalid');
+  const tipo = $('#tTipo').value;
+  const t = { id: uid('t'), texto, tipo, pid: $('#tPid').value, due: iso(addDays(today, $('#tPrio').value === 'alta' ? 0 : 3)), prio: $('#tPrio').value, estado: null, done: false };
+  if (isTest(t)) t.estado = 'solicitada';
+  S.tasks.push(t); S.taskFilter = 'pendientes';
+  toggleAddTask(false); renderPanel();
+  toast(`${isTest(t) ? tipo + ' requested' : 'Task added'}: ${esc(texto)}`, { icon: 'flask' });
+});
+document.addEventListener('change', e => {
+  const id = e.target.dataset && e.target.dataset.task; if (!id) return;
+  const t = S.tasks.find(x => x.id === id); t.done = e.target.checked;
+  setTimeout(() => {
+    renderPanel();
+    if (t.done) toast(`Done: ${esc(t.texto)}`, { action: 'Undo', onAction: () => { t.done = false; renderPanel(); } });
+  }, reduceMotion() ? 0 : 260);
+});
+
+/* ================== Active consultation ================== */
+const CS = { id: null, items: [], durEdited: false, timer: null };
+const MEDS = ['Paracetamol 1 g','Ibuprofen 600 mg','Amoxicillin 500 mg','Co-amoxiclav 875/125 mg','Fosfomycin 3 g','Omeprazole 20 mg','Enalapril 10 mg','Amlodipine 5 mg','Atorvastatin 20 mg','Metformin 850 mg','Levothyroxine 50 mcg','Bilastine 20 mg','Salbutamol 100 mcg inhaler','Dextromethorphan syrup','Oral rehydration salts','Melatonin 1.9 mg','Rest and local heat'];
+const REV = { none: ['No check-up', 0], w2: ['In 2 weeks', 14], m1: ['In 1 month', 30], m3: ['In 3 months', 91], m6: ['In 6 months', 182], y1: ['In 1 year', 365] };
+
+function openConsult(id) {
+  const a = S.appts.find(x => x.id === id); if (!a) return;
+  if (a.estado !== 'consulta') { a.estado = 'consulta'; a.startAt = Date.now(); a.dur = null; renderPanel(); }
+  if (!a.startAt) a.startAt = Date.now();
+  if (CS.id !== id || !$('#cEvo')) {
+    CS.id = id; CS.items = [{ med: '', pos: '', dur: '' }]; CS.durEdited = false;
+    renderConsult();
+  }
+  closePayMenu(false);
+  const dlg = $('#consultModal'); if (!dlg.open) dlg.showModal();
+  tick(); clearInterval(CS.timer); CS.timer = setInterval(tick, 1000);
+  setTimeout(() => { if (dlg.open && $('#cEvo')) $('#cEvo').focus(); }, 40);
+}
+$('#consultModal').addEventListener('close', () => { clearInterval(CS.timer); renderNext(); });
+
+function renderConsult() {
+  const a = S.appts.find(x => x.id === CS.id), p = P[a.pid];
+  const alg = realAllergies(p);
+  const zonas = [...new Set(p.hallazgos.map(h => h.zona))];
+  const lastBy = zonas.map(z => p.hallazgos.filter(h => h.zona === z).sort((x, y) => y.date.localeCompare(x.date))[0]);
+  const defRev = a.tipo === 'consulta' ? 'w2' : a.tipo === 'analitica' ? 'm3' : 'm1';
+  /* Fictional files the patient attached from the app */
+  const files = [
+    ...(a.tipo === 'analitica' ? [['Blood test · partner lab', 'file']] : []),
+    ...(p.hallazgos.some(h => /blood pressure/i.test(h.zona)) ? [['Blood pressure log (7 days)', 'file']] : []),
+    ...(/cough|fever|chest|respirator/i.test(a.motivo) ? [['Temperature and oxygen saturation', 'file']] : []),
+    ['Pre-consultation questionnaire', 'note']
+  ];
+  $('#consultForm').innerHTML = `
+    <div class="c-head">
+      ${avatar(p, 'lg')}
+      <div style="flex:1;min-width:0">
+        <span class="label">Active consultation · ${a.time} · ${TIPOS[a.tipo].label} · ${MODO[a.modo]}</span>
+        <h2 id="consultTitle">${esc(p.nombre)}</h2>
+        <p class="hint">${p.edad != null ? p.edad + ' years · ' : ''}${p.ciudad ? esc(p.ciudad) + ' · ' : ''}MRN ${esc(p.nhc)} · Reason: <b>${esc(a.motivo)}</b></p>
+      </div>
+      <div class="timer-box"><span class="label"><span class="dot pulse"></span>${a.modo === 'chat' ? 'Reviewing' : 'On call'}</span><span class="timer" id="cTimer" aria-label="Elapsed time">00:00</span></div>
+      <button class="btn icon-btn btn-ghost" type="button" data-action="close-dialog" aria-label="Close and continue later" title="Close (your draft is kept)">${icon('x')}</button>
+    </div>
+    ${a.modo === 'video' ? `<div class="call" role="group" aria-label="Video call (simulated)">
+      <div class="call-tile" id="cRemote">${esc(initials(p.nombre))}<span class="tag">${esc(firstName(p))}</span></div>
+      <div class="call-tile self" id="cSelf">NG<span class="tag">You</span></div>
+      <div class="call-info"><b>Encrypted video call</b> · stable connection · ${esc(p.ciudad || 'Spain')}<br>The patient can send photos or documents from the app during the call.</div>
+      <div class="call-ctrl">
+        <button class="btn btn-sm icon-btn" type="button" data-action="call-toggle" data-v="mic" aria-pressed="false" aria-label="Mute microphone">${icon('mic')}</button>
+        <button class="btn btn-sm icon-btn" type="button" data-action="call-toggle" data-v="cam" aria-pressed="false" aria-label="Turn camera off">${icon('camera')}</button>
+        <button class="btn btn-sm icon-btn" type="button" data-action="call-toggle" data-v="share" aria-pressed="false" aria-label="Share screen with the patient">${icon('share')}</button>
+      </div>
+    </div>` : `<div class="call" role="note"><span class="kpi-ico d">${icon('chat')}</span><div class="call-info"><b>Asynchronous message consultation</b> · sent today at 08:12 from ${esc(p.ciudad || 'the app')}<br>“${esc(a.motivo)}”. The patient will get your reply and plan in the app when you finish.</div></div>`}
+    <div class="alerts" role="group" aria-label="Clinical alerts">
+      <div class="alert ${alg.length ? 'al-rose' : 'al-ok'}">${icon('alert')}<div><b>Allergies</b><span>${alg.length ? alg.map(esc).join(' · ') : 'No known allergies'}</span></div></div>
+      <div class="alert al-sand">${icon('pill')}<div><b>Current medication</b><span>${p.medicacion.length ? p.medicacion.map(esc).join(' · ') : 'No current medication recorded'}</span></div></div>
+    </div>
+    <div class="c-body">
+      <div class="c-col">
+        <div class="field"><span class="label">Patient attachments (${files.length})</span>
+          <div class="quick">${files.map(([n, ic]) => `<span class="chip">${icon(ic)}${esc(n)}</span>`).join('')}</div></div>
+        <h3 class="c-h">${icon('note')}Clinical notes</h3>
+        <div class="quick" role="group" aria-label="Insert a section into the notes">
+          ${['History: ', 'Video examination: ', 'Readings provided: ', 'Assessment: ', 'Plan: '].map(t => `<button type="button" data-action="c-insert" data-v="${t}">+ ${t.replace(': ', '')}</button>`).join('')}
+        </div>
+        <div class="field"><label for="cEvo" class="sr-only">Clinical notes</label>
+          <textarea class="textarea" id="cEvo" rows="9" placeholder="History, examination, assessment and plan…" maxlength="1500"></textarea></div>
+        <details class="c-det" ${zonas.length ? 'open' : ''}>
+          <summary>Record a finding or follow-up reading</summary>
+          <div class="inner">
+            ${lastBy.length ? `<div class="last-m">${lastBy.map(h => `<span>Last reading · <b>${esc(h.zona)}</b>: ${h.valor != null ? num(h.valor) + ' ' + esc(h.unidad) : '—'} (${fShort.format(fromIso(h.date))})</span>`).join('')}</div>` : ''}
+            <div class="field"><label for="cZona">Reading or result</label><input class="input" id="cZona" list="zonaList" placeholder="e.g. Systolic blood pressure (home)" maxlength="80"><datalist id="zonaList">${[...new Set([...zonas, 'Systolic blood pressure', 'Weight', 'HbA1c', 'LDL cholesterol', 'Temperature', 'O₂ saturation'])].map(z => `<option>${esc(z)}</option>`).join('')}</datalist></div>
+            <div class="two">
+              <div class="field"><label for="cVal">Value</label><input class="input" id="cVal" type="number" step="0.1" min="0" inputmode="decimal" placeholder="4.3"></div>
+              <div class="field"><label for="cUnit">Unit</label><input class="input" id="cUnit" list="unitList" value="mmHg" maxlength="20"><datalist id="unitList"><option>mmHg</option><option>kg</option><option>%</option><option>mg/dL</option><option>°C</option></datalist></div>
+            </div>
+            <div class="field"><label for="cHall">Finding</label><input class="input" id="cHall" placeholder="Pattern, changes since the last check-up…" maxlength="160"></div>
+          </div>
+        </details>
+      </div>
+      <div class="c-col alt">
+        <h3 class="c-h">${icon('pill')}Prescription &amp; advice</h3>
+        <div class="rx-head" aria-hidden="true"><span>Medicine or care</span><span>Dosage</span><span>Duration</span><span></span></div>
+        <div id="rxRows"></div>
+        <datalist id="medList">${MEDS.map(m => `<option>${esc(m)}</option>`).join('')}</datalist>
+        <div><button class="btn btn-sm" type="button" data-action="rx-add">${icon('plus')}Add line</button></div>
+        <div class="field"><label for="cInd">Advice for the patient</label><textarea class="textarea" id="cInd" rows="3" style="min-height:76px" placeholder="Self-care, fluids, warning signs, when to get back in touch…" maxlength="600"></textarea></div>
+        <h3 class="c-h" style="margin-top:4px">${icon('calendar')}Next check-up</h3>
+        <div class="three">
+          <div class="field"><label for="cRevInt">When</label><select class="select" id="cRevInt">${Object.entries(REV).map(([k, [l]]) => `<option value="${k}" ${k === defRev ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+          <div class="field"><label for="cRevDate">Date</label><input class="input" id="cRevDate" type="date" min="${TOMORROW}"></div>
+          <div class="field"><label for="cRevTime">Time</label><select class="select" id="cRevTime"></select></div>
+        </div>
+        <div class="two">
+          <div class="field"><label for="cRevMode">Check-up format</label><select class="select" id="cRevMode"><option value="video">Video call</option><option value="chat" ${a.modo === 'chat' ? 'selected' : ''}>Message consultation</option></select></div>
+          <div class="field"><label for="cPay">Payment for this visit (${eur(TIPOS[a.tipo].precio)})</label><select class="select" id="cPay">${Object.keys(PAY).map(k => `<option value="${k}" ${a.cobro === k ? 'selected' : ''}>${PAY[k]}</option>`).join('')}</select></div>
+        </div>
+        <label class="checkline"><input type="checkbox" class="check" id="cEmit" checked> Issue the plan / report and send it to the patient (email and app)</label>
+      </div>
+    </div>
+    <p class="err c-err" id="cErr" role="alert"></p>
+    <div class="c-foot">
+      <div class="dur"><label for="cDur">Actual duration</label><input class="input" id="cDur" type="number" min="1" max="180"><span>min</span></div>
+      <div class="acts">
+        <button class="btn" type="button" data-action="c-preview">${icon('eye')}Preview document</button>
+        <button class="btn btn-primary" type="submit">${icon('check')}Save and finish consultation</button>
+      </div>
+    </div>`;
+  renderRx(); setRevDate();
+}
+function renderRx() {
+  $('#rxRows').innerHTML = CS.items.map((it, i) => `<div class="rx-row">
+    <input class="input" list="medList" data-i="${i}" data-k="med" value="${esc(it.med)}" placeholder="Medicine or care" aria-label="Medicine or care, line ${i + 1}">
+    <input class="input" data-i="${i}" data-k="pos" value="${esc(it.pos)}" placeholder="e.g. 1 tablet every 8 h" aria-label="Dosage, line ${i + 1}">
+    <input class="input" data-i="${i}" data-k="dur" value="${esc(it.dur)}" placeholder="14 days" aria-label="Duration, line ${i + 1}">
+    <button class="btn btn-sm icon-btn btn-ghost" type="button" data-action="rx-del" data-i="${i}" aria-label="Remove line ${i + 1}" ${CS.items.length === 1 ? 'disabled' : ''}>${icon('trash')}</button>
+  </div>`).join('');
+}
+function setRevDate() {
+  const k = $('#cRevInt').value, days = REV[k][1];
+  const dis = k === 'none';
+  $('#cRevDate').disabled = dis; $('#cRevTime').disabled = dis; $('#cRevMode').disabled = dis;
+  if (dis) { $('#cRevDate').value = ''; $('#cRevTime').innerHTML = '<option value="">—</option>'; return; }
+  $('#cRevDate').value = iso(toWeekday(addDays(today, days)));
+  fillRevTimes();
+}
+function fillRevTimes() {
+  const d = $('#cRevDate').value; if (!d) return;
+  const wd = fromIso(d).getDay();
+  const free = wd === 0 || wd === 6 ? [] : panelFree(d);
+  const a = S.appts.find(x => x.id === CS.id);
+  const pref = free.includes(a.time) ? a.time : free[0];
+  $('#cRevTime').innerHTML = free.length ? free.map(t => `<option ${t === pref ? 'selected' : ''}>${t}</option>`).join('') : '<option value="">No slots (weekend or fully booked)</option>';
+}
+function tick() {
+  const a = S.appts.find(x => x.id === CS.id); if (!a || !a.startAt || !$('#cTimer')) return;
+  const s = Math.max(0, Math.floor((Date.now() - a.startAt) / 1000));
+  const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, sec = s % 60;
+  $('#cTimer').textContent = (h ? h + ':' + String(m).padStart(2, '0') : String(m).padStart(2, '0')) + ':' + String(sec).padStart(2, '0');
+  if (!CS.durEdited) $('#cDur').value = Math.max(1, Math.round(s / 60));
+  $$(`[data-elapsed="${a.id}"]`).forEach(el => el.textContent = elapsedLabel(a));
+}
+$('#consultForm').addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.k) CS.items[+t.dataset.i][t.dataset.k] = t.value;
+  if (t.id === 'cDur') CS.durEdited = true;
+});
+$('#consultForm').addEventListener('change', e => {
+  if (e.target.id === 'cRevInt') setRevDate();
+  if (e.target.id === 'cRevDate') fillRevTimes();
+});
+function consultDraft() {
+  const a = S.appts.find(x => x.id === CS.id);
+  const items = CS.items.map(it => ({ med: it.med.trim(), pos: it.pos.trim(), dur: it.dur.trim() })).filter(it => it.med);
+  const evo = $('#cEvo').value.trim(), ind = $('#cInd').value.trim();
+  const revOn = $('#cRevInt').value !== 'none' && $('#cRevDate').value && $('#cRevTime').value;
+  return {
+    pid: a.pid, date: new Date(), motivo: a.motivo, modo: a.modo, evolucion: evo, items, indicaciones: ind,
+    tipo: items.length ? 'Treatment plan & advice' : a.tipo === 'analitica' ? 'Blood test results report' : 'Online consultation report',
+    revision: revOn ? { date: $('#cRevDate').value, time: $('#cRevTime').value, modo: $('#cRevMode').value } : null
+  };
+}
+$('#consultForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const a = S.appts.find(x => x.id === CS.id), p = P[a.pid];
+  const d = consultDraft();
+  const dur = Math.max(1, Math.min(180, parseInt($('#cDur').value, 10) || 1));
+  if (d.evolucion.length < 5) { $('#cErr').textContent = 'Write your clinical notes before finishing the consultation.'; $('#cEvo').focus(); return; }
+  const incomplete = CS.items.find(it => it.med.trim() && !it.pos.trim());
+  if (incomplete) { $('#cErr').textContent = `Add the dosage for “${incomplete.med.trim()}”.`; $(`[data-k="pos"][data-i="${CS.items.indexOf(incomplete)}"]`).focus(); return; }
+  if ($('#cRevInt').value !== 'none' && !d.revision) { $('#cErr').textContent = 'Pick a weekday with free slots for the check-up, or choose “No check-up”.'; $('#cRevDate').focus(); return; }
+  $('#cErr').textContent = '';
+
+  // 1 · Close the appointment with real duration and payment
+  a.estado = 'atendido'; a.dur = dur; a.cobro = $('#cPay').value;
+  // 2 · Progress note
+  addNote(p.id, d.evolucion, 'Progress');
+  // 3 · Finding / reading
+  const zona = $('#cZona').value.trim(), val = $('#cVal').value, desc = $('#cHall').value.trim();
+  if (zona && (val !== '' || desc)) p.hallazgos.push({ zona, date: TODAY, valor: val === '' ? null : parseFloat(val), unidad: $('#cUnit').value.trim(), texto: desc || 'Follow-up reading.' });
+  // 4 · Document and current medication
+  let doc = null;
+  if ($('#cEmit').checked && (d.items.length || d.indicaciones || d.evolucion)) {
+    doc = addDoc(d);
+    d.items.forEach(it => { const line = `${it.med} · ${it.pos}`; if (!p.medicacion.some(m => norm(m).startsWith(norm(it.med)))) p.medicacion.push(line); });
+  }
+  // 5 · Check-up appointment
+  let rev = null;
+  if (d.revision && !apptAt(d.revision.date, d.revision.time)) {
+    rev = { id: uid('a'), date: d.revision.date, time: d.revision.time, pid: p.id, motivo: 'Follow-up · ' + a.motivo.replace(/^(GP consultation|Follow-up|Test results review|Review)\s*·\s*/i, ''), tipo: 'seguimiento', modo: d.revision.modo, estado: 'pendiente', cobro: 'pendiente', dur: null, web: false, startAt: null };
+    S.appts.push(rev);
+    p.revisiones.push({ date: rev.date, texto: rev.motivo });
+  }
+  CS.id = null;
+  $('#consultModal').close();
+  renderPanel();
+  const parts = [`${dur} min`, PAY_SHORT[a.cobro].toLowerCase()];
+  if (doc) parts.push('document sent to the app');
+  if (rev) parts.push(`check-up on ${fShort.format(fromIso(rev.date))} at ${rev.time}`);
+  toast(`<b>${esc(p.nombre)}</b>’s consultation finished · ${parts.join(' · ')}`, doc ? { icon: 'check', action: 'View document', onAction: () => openDoc(doc.id) } : { icon: 'check' });
+  if (doc) openDoc(doc.id);
+});
+
+/* ================== Documents (plan / report) ================== */
+function docHTML(d, draft = false) {
+  const p = P[d.pid]; const alg = realAllergies(p);
+  const br = s => esc(s).replace(/\n/g, '<br>');
+  return `<article class="paper" aria-label="${esc(d.tipo)}">
+    ${draft ? '<span class="draft">Draft · preview</span>' : ''}
+    <header class="ph">
+      <div><div class="pbrand">NGK<span>Online GP · in English</span></div>
+        <p>Telemedicine practice · care anywhere in Spain<br>hello@ngk-health.example · NGK app</p></div>
+      <div class="pdoc"><b>Dr Nieves Gutiérrez</b><br>Family &amp; Community<br>Medicine<br>Reg. no. 46/00000 (fictional)</div>
+    </header>
+    <h1>${esc(d.tipo)}</h1>
+    <dl class="pmeta">
+      <div><dt>Patient</dt><dd>${esc(p.nombre)}</dd></div>
+      <div><dt>Age · location</dt><dd>${p.edad != null ? p.edad + ' years' : '—'}${p.ciudad ? ' · ' + esc(p.ciudad) : ''}</dd></div>
+      <div><dt>MRN</dt><dd>${esc(p.nhc)}</dd></div>
+      <div><dt>Date</dt><dd>${fFull.format(d.date)}</dd></div>
+      <div><dt>Document</dt><dd>${draft ? 'Not issued' : esc(d.num)}</dd></div>
+    </dl>
+    ${alg.length ? `<p class="palert"><b>Known allergies:</b> ${alg.map(esc).join(', ')}</p>` : ''}
+    <section><h2>Reason for consultation</h2><p>${esc(d.motivo)}${d.modo ? ` · <span style="color:#6C665D">${esc(MODO[d.modo])}</span>` : ''}</p></section>
+    ${d.evolucion ? `<section><h2>Clinical notes &amp; assessment</h2><p>${br(d.evolucion)}</p></section>` : ''}
+    ${d.items.length ? `<section><h2>Prescribed treatment</h2><table><thead><tr><th>Medicine / care</th><th>Dosage</th><th>Duration</th></tr></thead><tbody>${d.items.map(it => `<tr><td>${esc(it.med)}</td><td>${esc(it.pos) || '—'}</td><td>${esc(it.dur) || '—'}</td></tr>`).join('')}</tbody></table></section>` : ''}
+    ${d.indicaciones ? `<section><h2>Advice</h2><p>${br(d.indicaciones)}</p></section>` : ''}
+    ${d.revision ? `<section class="prev"><h2>Next check-up</h2><p><b>${cap(fLong.format(fromIso(d.revision.date)))} ${fromIso(d.revision.date).getFullYear()}, at ${esc(d.revision.time)}</b> · ${d.revision.modo === 'video' ? 'Video call (you’ll get the link in the app and by text message)' : 'Message consultation: the app will remind you to send your readings and results the day before'}</p></section>` : ''}
+    <footer class="pf">
+      <p>Fictional document generated in a portfolio demo by ${esc(CFG.name)}. Patient, diagnosis and treatment are invented: no clinical or legal value, and not an official prescription.</p>
+      <div class="sign"><span>N. Gutiérrez</span>Signed · Dr N. Gutiérrez</div>
+    </footer>
+  </article>`;
+}
+let currentDocHTML = '';
+function showDoc(html, title) {
+  currentDocHTML = html;
+  $('#docTitle').textContent = title;
+  $('#docBody').innerHTML = html; $('#docBody').scrollTop = 0;
+  const dlg = $('#docModal'); if (!dlg.open) dlg.showModal();
+}
+function openDoc(id) {
+  const d = S.docs.find(x => x.id === id); if (!d) return;
+  showDoc(docHTML(d), `${d.tipo} · ${d.num}`);
+}
+function printDoc() {
+  $('#printArea').innerHTML = currentDocHTML;
+  document.documentElement.classList.add('printing');
+  window.print();
+}
+window.addEventListener('afterprint', () => { document.documentElement.classList.remove('printing'); $('#printArea').innerHTML = ''; });
+
+/* --- Search --- */
+const q = $('#q');
+q.addEventListener('input', () => { S.query = q.value; renderAgenda(); renderTasks(); renderNotes(); renderSearch(); });
+q.addEventListener('focus', renderSearch);
+q.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown') { const f = $('#results .res'); if (f) { e.preventDefault(); f.focus(); } }
+  if (e.key === 'Escape') { if (q.value) { q.value = ''; S.query = ''; renderPanel(); } $('#results').hidden = true; }
+});
+$('#results').addEventListener('keydown', e => {
+  const items = $$('#results .res'); const i = items.indexOf(document.activeElement);
+  if (e.key === 'ArrowDown') { e.preventDefault(); (items[i + 1] || items[0]).focus(); }
+  if (e.key === 'ArrowUp') { e.preventDefault(); i <= 0 ? q.focus() : items[i - 1].focus(); }
+  if (e.key === 'Escape') { $('#results').hidden = true; q.focus(); }
+});
+document.addEventListener('focusin', e => {
+  if (!$('#searchBox').contains(e.target)) $('#results').hidden = true;
+  if (!$('#payMenu').hidden && !$('#payMenu').contains(e.target)) closePayMenu(false);
+});
+
+/* ================== Landing: booking preview ================== */
+const BK = { tipo: 'consulta', modo: 'video', day: null, slot: null, name: '', done: null, justTaken: null, msg: '', stamp: Date.now() };
+BK.day = W.slice(0, 6).find(d => freeSlots(d).length) || W[0];
+
+function renderBooking() {
+  const body = $('#bookingBody');
+  if (BK.done) {
+    const a = BK.done;
+    body.innerHTML = `<div class="confirm">
+      <div class="ok">${icon('check')}</div>
+      <h3 id="bkTitle" tabindex="-1">You’re booked in</h3>
+      <p class="hint">Simulated payment complete. ${a.modo === 'video' ? 'You’ll get the video call link in the app.' : 'You can now write your question in the app and attach photos or documents.'} Here’s how it appears in the clinic dashboard.</p>
+      <dl>
+        <dt>Patient</dt><dd>${esc(P[a.pid].nombre)}</dd>
+        <dt>Visit</dt><dd>${esc(TIPOS[a.tipo].label)} · ${eur(TIPOS[a.tipo].precio)}</dd>
+        <dt>When</dt><dd>${cap(fLong.format(fromIso(a.date)))}, ${a.time}</dd>
+        <dt>Format</dt><dd>${MODO[a.modo]}</dd>
+        <dt>Payment</dt><dd>Paid online · card</dd>
+      </dl>
+      <div class="row">
+        <button class="btn btn-primary" type="button" data-action="bk-view">${icon('panel')}See it in the dashboard</button>
+        <button class="btn" type="button" data-action="bk-reset">Book another</button>
+      </div></div>`;
+    return;
+  }
+  const t = TIPOS[BK.tipo]; const free = freeSlots(BK.day);
+  const group = (title, list) => `<div class="slot-group"><span class="label">${title}</span><div class="slots">${list.map(s => {
+    const taken = slotTaken(BK.day, s);
+    return `<button class="slot ${BK.justTaken === s ? 'just-taken' : ''}" type="button" data-action="bk-slot" data-v="${s}" aria-pressed="${BK.slot === s}" ${taken ? 'disabled' : ''} aria-label="${s}${taken ? ', taken' : ', free'}">${s}</button>`;
+  }).join('')}</div></div>`;
+  body.innerHTML = `
+    <div class="booking-head">
+      <div><h2 id="bkTitle">Check availability</h2><p>Interactive preview · book in three steps.</p></div>
+      <span class="live"><span class="dot pulse"></span>Live</span>
+    </div>
+    <div class="bk-step">
+      <div class="label"><span>1 · Visit type</span><span>${t.min} min · ${eur(t.precio)}</span></div>
+      <div class="types" role="group" aria-label="Visit type">
+        ${Object.entries(TIPOS).map(([k, v]) => `<button class="type" type="button" data-action="bk-type" data-v="${k}" aria-pressed="${BK.tipo === k}"><b>${v.label}</b><span>${v.min} min · ${eur(v.precio)}</span></button>`).join('')}
+      </div>
+      <div style="margin-top:10px" class="seg" role="group" aria-label="Format">
+        <button type="button" data-action="bk-mode" data-v="video" aria-pressed="${BK.modo === 'video'}" ${t.modos.includes('video') ? '' : 'disabled title="This visit is only available by message"'}>${icon('video')}Video call</button>
+        <button type="button" data-action="bk-mode" data-v="chat" aria-pressed="${BK.modo === 'chat'}" ${t.modos.includes('chat') ? '' : 'disabled title="This visit is only available by video"'}>${icon('chat')}By message · reply in 24 h</button>
+      </div>
+    </div>
+    <div class="bk-step">
+      <div class="label"><span>2 · Day</span><span>Next working days</span></div>
+      <div class="days" role="group" aria-label="Day">
+        ${W.slice(0, 6).map(d => { const n = freeSlots(d).length; const dt = fromIso(d);
+          return `<button class="day ${n ? '' : 'full'}" type="button" data-action="bk-day" data-v="${d}" aria-pressed="${BK.day === d}" aria-label="${fLong.format(dt)}, ${plural(n, 'free slot')}"><small>${d === TODAY ? 'Today' : fWd.format(dt)}</small><b>${dt.getDate()}</b><i>${n ? n + ' free' : 'Full'}</i></button>`; }).join('')}
+      </div>
+    </div>
+    <div class="bk-step" style="margin-bottom:0">
+      <div class="label"><span>3 · Time (CET)</span><span>${free.length ? plural(free.length, 'slot') + ' available' : 'No slots this day'}</span></div>
+      ${group('Morning', SLOTS.filter(s => toMin(s) < 840))}
+      ${group('Afternoon', SLOTS.filter(s => toMin(s) >= 840))}
+      <p class="live-msg" id="liveMsg">${BK.msg ? icon('clock') + esc(BK.msg) : `${icon('clock')}<span id="stamp">Availability updated just now</span>`}</p>
+    </div>
+    ${BK.slot ? `<form class="bk-form" id="bkForm" novalidate>
+      <p class="bk-summary"><b>${t.label}</b> · ${MODO[BK.modo]} · <b>${cap(fLong.format(fromIso(BK.day)))} at ${BK.slot}</b>${BK.modo === 'chat' ? ' (when the doctor will reply)' : ''}</p>
+      <div class="field"><label for="bkName">Full name (fictional)</label><input class="input" id="bkName" required minlength="3" maxlength="60" placeholder="e.g. Laura Grant" value="${esc(BK.name)}" autocomplete="off"></div>
+      <button class="btn btn-primary" type="submit" style="height:42px">${icon('card')}Book and pay ${eur(t.precio)}</button>
+    </form>` : ''}`;
+}
+function bookingClick(action, v) {
+  if (action === 'bk-pick') {
+    BK.tipo = v; if (!TIPOS[v].modos.includes(BK.modo)) BK.modo = TIPOS[v].modos[0];
+    BK.done = null; renderBooking();
+    $('#reserva').scrollIntoView({ block: 'start', behavior: reduceMotion() ? 'auto' : 'smooth' });
+    const f = $(`[data-action="bk-type"][data-v="${v}"]`); f && f.focus({ preventScroll: true });
+    return;
+  }
+  if (action === 'bk-type') { BK.tipo = v; if (!TIPOS[v].modos.includes(BK.modo)) BK.modo = TIPOS[v].modos[0]; }
+  if (action === 'bk-mode') BK.modo = v;
+  if (action === 'bk-day') { BK.day = v; BK.slot = null; BK.justTaken = null; }
+  if (action === 'bk-slot') { BK.slot = v; BK.justTaken = null; }
+  if (action === 'bk-reset') { BK.done = null; BK.slot = null; BK.name = ''; }
+  if (action === 'bk-view') { const a = BK.done; enterApp({ day: a.date, flash: a.id }); toast(`<b>${esc(P[a.pid].nombre)}</b>’s web booking is now in the schedule`, { icon: 'calendar' }); return; }
+  renderBooking();
+  if (action === 'bk-slot') { const i = $('#bkName'); i && i.focus(); }
+  else if (action === 'bk-reset') $('#bkTitle').focus();
+  else { const f = $(`[data-action="${action}"][data-v="${v}"]`); f && f.focus(); }
+}
+$('#bookingBody').addEventListener('input', e => { if (e.target.id === 'bkName') BK.name = e.target.value; });
+$('#bookingBody').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = (BK.name || '').trim();
+  const inp = $('#bkName');
+  if (name.length < 3) { inp.setAttribute('aria-invalid', 'true'); inp.focus(); toast('Enter a name (it can be made up) to book.', { icon: 'user' }); return; }
+  if (slotTaken(BK.day, BK.slot)) { toast('That slot has just been taken. Please choose another.', { icon: 'clock' }); BK.slot = null; renderBooking(); return; }
+  const p = findPatient(name) || addPatient({ nombre: titleName(name), etiqueta: 'Online booking', antecedentes: 'New patient. Booked through the website.' });
+  const a = { id: uid('a'), date: BK.day, time: BK.slot, pid: p.id, motivo: TIPOS[BK.tipo].label + ' · web booking', tipo: BK.tipo, modo: BK.modo, estado: 'pendiente', cobro: 'tarjeta', dur: null, web: true, startAt: null };
+  S.appts.push(a);
+  S.notes.push({ id: uid('n'), pid: p.id, text: `Appointment booked and paid online: ${TIPOS[BK.tipo].label.toLowerCase()} (${MODO[BK.modo].toLowerCase()}).`, tag: 'Admin', at: new Date() });
+  BK.done = a; BK.slot = null; BK.name = '';
+  renderBooking(); $('#bkTitle').focus();
+  toast(`Booking confirmed for ${fShort.format(fromIso(a.date))} at ${a.time}`, { icon: 'calendar' });
+});
+
+/* Live availability simulation */
+setInterval(() => {
+  if (S.view !== 'landing' || BK.done || document.hidden) return;
+  const free = freeSlots(BK.day).filter(s => s !== BK.slot);
+  if (free.length <= 3) return;
+  const s = free[Math.floor(Math.random() * free.length)];
+  extFor(BK.day).add(s);
+  BK.justTaken = s; BK.msg = `Someone just booked ${s} · ${dayLabel(BK.day, false)}`; BK.stamp = Date.now();
+  const active = document.activeElement && document.activeElement.id;
+  renderBooking();
+  if (active === 'bkName') { const i = $('#bkName'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
+  BK.msg = '';
+}, 9000);
+setInterval(() => {
+  const el = $('#stamp'); if (el) {
+    const s = Math.round((Date.now() - BK.stamp) / 1000);
+    el.textContent = s < 5 ? 'Availability updated just now' : `Availability updated ${s} s ago`;
+  }
+  if (S.view === 'app') S.appts.filter(a => a.estado === 'consulta').forEach(a => $$(`[data-elapsed="${a.id}"]`).forEach(x => x.textContent = elapsedLabel(a)));
+}, 1000);
+
+/* ================== Event delegation ================== */
+document.addEventListener('click', e => {
+  const m = $('#payMenu');
+  if (!m.hidden && !m.contains(e.target) && !e.target.closest('[data-action="pay-menu"]')) closePayMenu(false);
+  const el = e.target.closest('[data-action]'); if (!el) return;
+  const act = el.dataset.action, v = el.dataset.v;
+  switch (act) {
+    case 'toggle-theme': toggleTheme(); break;
+    case 'enter-app': e.preventDefault(); enterApp({ welcome: true }); break;
+    case 'go-landing': e.preventDefault(); goLanding(); break;
+    case 'plus-waitlist': toast('You’re on the NGK Plus waiting list (demo) — nothing was sent.', { icon: 'leaf' }); break;
+    case 'new-appt': openApptModal(el.dataset.pid); break;
+    case 'quick-note': openNoteModal(); break;
+    case 'open-patient': openPatient(el.dataset.pid); break;
+    case 'goto-appt': { const a = S.appts.find(x => x.id === el.dataset.id); if (W.slice(0, 6).includes(a.date)) { S.day = a.date; S.franja = 'todas'; S.flash = a.id; } $('#results').hidden = true; q.value = ''; S.query = ''; renderPanel(); if (!W.slice(0, 6).includes(a.date)) openPatient(a.pid); break; }
+    case 'cycle-status': { const a = S.appts.find(x => x.id === el.dataset.id); const id = a.id; setStatus(id, ESTADOS[(ESTADOS.indexOf(a.estado) + 1) % 4]); const b = $(`[data-action="cycle-status"][data-id="${id}"]`); b && b.focus(); break; }
+    case 'set-status': setStatus(el.dataset.id, v); break;
+    case 'start-consult': openConsult(el.dataset.id); break;
+    case 'open-consult': openConsult(el.dataset.id); break;
+    case 'pay-menu': $('#payMenu').hidden || payReturn !== el ? openPayMenu(el) : closePayMenu(); break;
+    case 'pay-set': setPay(el.dataset.id, v); break;
+    case 'test-next': testNext(el.dataset.id); break;
+    case 'franja': S.franja = v; renderPanel(); break;
+    case 'task-filter': S.taskFilter = v; renderTasks(); $(`#taskTabs [data-v="${v}"]`).focus(); break;
+    case 'toggle-add-task': toggleAddTask(); break;
+    case 'd-tab': S.drawerTab = v; renderDrawer(); $(`#dtab-${v}`).focus(); break;
+    case 'd-req-toggle': S.drawerReq = !S.drawerReq; renderDrawer(); if (S.drawerReq) $('#dReqDesc').focus(); else $('[data-action="d-req-toggle"]').focus(); break;
+    case 'd-req-open': S.drawerTab = 'resumen'; S.drawerReq = true; renderDrawer(); $('#dReqDesc').focus(); $('#dReqForm').scrollIntoView({ block: 'center', behavior: reduceMotion() ? 'auto' : 'smooth' }); break;
+    case 'focus-dnote': S.drawerTab = 'evolucion'; renderDrawer(); $('#dNote').focus(); break;
+    case 'open-doc': openDoc(el.dataset.id); break;
+    case 'print-doc': printDoc(); break;
+    case 'c-insert': { const ta = $('#cEvo'); const pre = ta.value && !ta.value.endsWith('\n') ? '\n' : ''; ta.value += pre + v; ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); break; }
+    case 'rx-add': CS.items.push({ med: '', pos: '', dur: '' }); renderRx(); $(`[data-k="med"][data-i="${CS.items.length - 1}"]`).focus(); break;
+    case 'rx-del': CS.items.splice(+el.dataset.i, 1); renderRx(); $('[data-action="rx-add"]').focus(); break;
+    case 'call-toggle': {
+      const on = el.getAttribute('aria-pressed') !== 'true'; el.setAttribute('aria-pressed', String(on));
+      const L = { mic: ['Mute microphone', 'Unmute microphone'], cam: ['Turn camera off', 'Turn camera on'], share: ['Share screen with the patient', 'Stop sharing screen'] }[v];
+      el.setAttribute('aria-label', on ? L[1] : L[0]);
+      if (v === 'cam') $('#cSelf').classList.toggle('off', on);
+      if (v === 'share') toast(on ? 'Sharing your screen with the patient (simulated)' : 'You stopped sharing your screen', { icon: 'share' });
+      break;
+    }
+    case 'c-preview': { const d = consultDraft(); showDoc(docHTML(d, true), 'Preview · draft'); break; }
+    case 'close-dialog': el.closest('dialog').close(); break;
+    default: if (act.startsWith('bk-')) bookingClick(act, v);
+  }
+});
+$('#daySel').addEventListener('change', e => { S.day = e.target.value; renderPanel(); });
+$$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !$('#payMenu').hidden) { closePayMenu(); return; }
+  if (S.view !== 'app' || document.querySelector('dialog[open]')) return;
+  const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+  if (e.key === '/' && !typing) { e.preventDefault(); q.focus(); }
+  if (!typing && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    if (e.key === 'n') { e.preventDefault(); openApptModal(); }
+    if (e.key === 'm') { e.preventDefault(); openNoteModal(); }
+  }
+});
+window.addEventListener('scroll', () => $('#landingTop').classList.toggle('scrolled', window.scrollY > 8), { passive: true });
+
+renderBooking();
+})();
+</script>
+</body>
+</html>
